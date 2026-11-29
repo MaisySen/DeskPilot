@@ -1,0 +1,80 @@
+name: release artifacts
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deskpilot-release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  checks:
+    uses: ./.github/workflows/build.yml
+
+  android:
+    needs: checks
+    runs-on: ubuntu-latest
+    environment: deskpilot-signing
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: 17
+          cache: gradle
+      - name: Build the DeskPilot APK
+        working-directory: android
+        env:
+          DESKPILOT_KEYSTORE: ${{ secrets.DESKPILOT_KEYSTORE_BASE64 }}
+          DESKPILOT_STORE_FILE: ${{ runner.temp }}/deskpilot-release.keystore
+          DESKPILOT_STORE_PASSWORD: ${{ secrets.DESKPILOT_STORE_PASSWORD }}
+          DESKPILOT_KEY_ALIAS: ${{ secrets.DESKPILOT_KEY_ALIAS }}
+          DESKPILOT_KEY_PASSWORD: ${{ secrets.DESKPILOT_KEY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          umask 077
+          trap 'rm -f "$DESKPILOT_STORE_FILE"' EXIT
+          test -n "$DESKPILOT_KEYSTORE"
+          printf '%s' "$DESKPILOT_KEYSTORE" | base64 -d > "$DESKPILOT_STORE_FILE"
+          chmod +x gradlew
+          ./gradlew assembleRelease --no-daemon --console=plain
+          version="$(sed -n 's/.*versionName = "\([^"]*\)".*/\1/p' app/build.gradle.kts)"
+          test -n "$version"
+          mkdir -p ../dist
+          cp app/build/outputs/apk/release/app-release.apk "../dist/DeskPilot-$version.apk"
+          "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify "../dist/DeskPilot-$version.apk"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: deskpilot-signed-android
+          path: dist/DeskPilot-*.apk
+          if-no-files-found: error
+
+  windows:
+    needs: checks
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          dotnet-version: 10.0.x
+      - name: Build the Windows installer for signing
+        shell: pwsh
+        run: |
+          dotnet publish agent/PhoneBox.Agent -c Release -f net10.0-windows10.0.19041.0 -r win-x64 --self-contained true -p:PublishSingleFile=true -o out
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          ./tools/install-inno-setup.ps1
+          $version = ([regex]'<Version>([^<]+)</Version>').Match((Get-Content -Raw agent/PhoneBox.Agent/PhoneBox.Agent.csproj)).Groups[1].Value
+          if (-not $version) { throw 'Windows release version is missing.' }
+          ./tools/make-windows-installer.ps1 -Exe out/PhoneBoxAgent.exe -Version $version -OutDir dist
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: deskpilot-windows-for-signing
+          path: dist/DeskPilot-*-win-x64-setup.exe
+          if-no-files-found: error
