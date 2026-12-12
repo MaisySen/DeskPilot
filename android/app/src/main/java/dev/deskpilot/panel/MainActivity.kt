@@ -93,10 +93,7 @@ class MainActivity : Activity(), SensorEventListener {
 
     private val assetLoader by lazy {
         WebViewAssetLoader.Builder()
-            // The panel is served over http: a web page shown by address (Custom HTML widget) may be plain http on the
-            // home network, and inside an https panel WebView would block its images as mixed content. The panel never
-            // goes to the network (the asset loader answers), uses no API that needs a secure context, and the agent
-            // calls are still guarded by the key only the panel receives.
+            // Preserve the existing localStorage origin. Only bundled assets use HTTP.
             .setHttpAllowed(true)
             .addPathHandler("/assets/", WebViewAssetLoader.AssetsPathHandler(this))
             .build()
@@ -451,6 +448,11 @@ class MainActivity : Activity(), SensorEventListener {
         }
         web.setBackgroundColor(0xFF000000.toInt())
         setContentView(web)
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            onBackInvokedDispatcher.registerOnBackInvokedCallback(
+                android.window.OnBackInvokedDispatcher.PRIORITY_DEFAULT
+            ) { returnToFirstPage() }
+        }
 
         with(web.settings) {
             javaScriptEnabled = true
@@ -458,16 +460,16 @@ class MainActivity : Activity(), SensorEventListener {
             mediaPlaybackRequiresUserGesture = false
             cacheMode = WebSettings.LOAD_NO_CACHE
             textZoom = 100
-            // the panel is http, so a plain http page in a frame is not mixed content; this only matters for an
-            // https page that loads http parts
-            mixedContentMode = WebSettings.MIXED_CONTENT_COMPATIBILITY_MODE
+            allowFileAccess = false
+            allowContentAccess = false
+            mixedContentMode = WebSettings.MIXED_CONTENT_NEVER_ALLOW
         }
         web.isVerticalScrollBarEnabled = false
         web.isHorizontalScrollBarEnabled = false
         web.isHapticFeedbackEnabled = false
         web.webChromeClient = object : WebChromeClient() {
             override fun onConsoleMessage(message: ConsoleMessage): Boolean {
-                if (message.messageLevel() == ConsoleMessage.MessageLevel.ERROR)
+                if (BuildConfig.DEBUG && message.messageLevel() == ConsoleMessage.MessageLevel.ERROR)
                     Log.e("DeskPilotWeb", "${message.sourceId()}:${message.lineNumber()} ${message.message()}")
                 return true
             }
@@ -475,6 +477,8 @@ class MainActivity : Activity(), SensorEventListener {
         web.webViewClient = object : WebViewClient() {
             override fun shouldInterceptRequest(view: WebView, request: WebResourceRequest): WebResourceResponse? {
                 val url = request.url
+                // Also cover pre-N devices without network security configuration.
+                if (url.scheme == "http" && url.host != ASSET_HOST) return FORBIDDEN()
                 if (url.host == ASSET_HOST && url.path?.startsWith("/agent/") == true)
                     return if (fromPanel(request)) proxy(request) else FORBIDDEN()
                 val r = assetLoader.shouldInterceptRequest(url)
@@ -497,7 +501,7 @@ class MainActivity : Activity(), SensorEventListener {
                 if (storageMove != 0) moveStorageStep(view, url) else giveKey(view, url)
             }
         }
-        if (documentStartKey)
+        if (WebViewFeature.isFeatureSupported(WebViewFeature.DOCUMENT_START_SCRIPT))
             WebViewCompat.addDocumentStartJavaScript(web, panelBootstrap(), setOf(PANEL_ORIGIN))
         web.addJavascriptInterface(Bridge(), "Android")
         // Lets you debug the panel from the computer via chrome://inspect.
@@ -712,6 +716,10 @@ class MainActivity : Activity(), SensorEventListener {
     override fun onBackPressed() {
         // Kiosk behaviour: Back does not leave the app, it returns to the first page.
         if (!hasWeb) return super.onBackPressed() // nothing to return to without the panel
+        returnToFirstPage()
+    }
+
+    private fun returnToFirstPage() {
         web.evaluateJavascript("window.onAndroidBack && window.onAndroidBack()", null)
     }
 
@@ -1041,6 +1049,21 @@ class MainActivity : Activity(), SensorEventListener {
         fun openBridge(key: String) {
             if (!ok(key)) return
             runOnUiThread { startActivity(Intent(this@MainActivity, BridgeActivity::class.java)) }
+        }
+
+        @JavascriptInterface
+        fun showPrivacy(key: String) {
+            if (!ok(key)) return
+            val policy = assets.open("PRIVACY.md").bufferedReader().use { it.readText() }
+            runOnUiThread {
+                if (isFinishing || isDestroyed) return@runOnUiThread
+                AlertDialog.Builder(this@MainActivity)
+                    .setTitle("DeskPilot · Privacy")
+                    .setMessage(policy)
+                    .setPositiveButton(android.R.string.ok, null)
+                    .setOnDismissListener { hideSystemUi() }
+                    .show()
+            }
         }
 
         @JavascriptInterface

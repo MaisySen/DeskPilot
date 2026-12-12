@@ -51,19 +51,32 @@ tasks.matching { it.name == "mergeDebugAndroidTestAssets" }.configureEach {
     dependsOn(generateTlsTestKey)
 }
 
+val privacyDir = layout.buildDirectory.dir("generated/privacyAssets")
+val privacyAssets = tasks.register<Sync>("preparePrivacyAssets") {
+    from(rootProject.file("../PRIVACY.md"))
+    into(privacyDir)
+}
+tasks.named("preBuild").configure {
+    dependsOn(privacyAssets)
+}
+
 android {
+    sourceSets.getByName("main").assets.srcDir(privacyDir)
     namespace = "dev.deskpilot.panel"
-    compileSdk = 35
+    compileSdk = 36
     sourceSets.getByName("androidTest").assets.srcDir(tlsTestAssetDir)
 
     defaultConfig {
         applicationId = "dev.deskpilot.panel"
         minSdk = 21 // Android 5.0; see CONTRIBUTING.md before changing it
-        targetSdk = 35
-        versionCode = 57
+        targetSdk = 36
+        versionCode = 58
         versionName = "0.9.32"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
+
+    // The panel can switch languages independently of the system locale.
+    bundle { language { enableSplit = false } }
 
     signingConfigs {
         if (releaseSigningReady) {

@@ -20,13 +20,15 @@ permissions:
 jobs:
   simulator:
     name: iOS Simulator build
-    runs-on: macos-15
+    runs-on: macos-26
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
-      - name: Show the Xcode version
-        run: xcodebuild -version
+      - name: Check the App Store SDK baseline
+        run: |
+          xcodebuild -version
+          test "$(xcrun --sdk iphoneos --show-sdk-version | cut -d. -f1)" -ge 26
 
       - name: Install XcodeGen
         run: brew install xcodegen
@@ -62,6 +64,24 @@ jobs:
           test -f "$app/www/main.js"
           test -f "$app/www/widgets/basic.js"
           test -f "$app/www/style.css"
+          test -s "$app/Assets.car"
+          plutil -lint "$app/PrivacyInfo.xcprivacy"
+          grep -q 'DeskPilot for iPhone' "$app/PRIVACY.md"
+          cmp "$app/LICENSE" ../../LICENSE
+
+      - name: Compile and inspect an unsigned release for physical devices
+        working-directory: ios/DeskPilot
+        run: |
+          xcodebuild -project DeskPilot.xcodeproj -scheme DeskPilot \
+            -configuration Release -destination 'generic/platform=iOS' \
+            -derivedDataPath build CODE_SIGNING_ALLOWED=NO build
+          app="build/Build/Products/Release-iphoneos/DeskPilot.app"
+          test "$(plutil -extract CFBundleIdentifier raw "$app/Info.plist")" = dev.deskpilot.ios
+          plutil -extract CFBundleIcons xml1 -o - "$app/Info.plist" | grep -q AppIcon
+          plutil -lint "$app/PrivacyInfo.xcprivacy"
+          test -s "$app/PRIVACY.md"
+          test -s "$app/www/main.js"
+          test -s "$app/licenses/Upstream-MIT"
 
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:

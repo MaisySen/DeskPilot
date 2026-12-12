@@ -1,7 +1,7 @@
 name: DeskPilot
 
 options:
-  bundleIdPrefix: net.oxog.deskpilot
+  bundleIdPrefix: dev.deskpilot
   deploymentTarget:
     iOS: "16.0"
   createIntermediateGroups: true
@@ -46,11 +46,11 @@ targets:
           - UIInterfaceOrientationLandscapeRight
         NSCameraUsageDescription: DeskPilot scans the pairing QR code that your desktop agent shows.
         NSLocalNetworkUsageDescription: DeskPilot connects to your paired computer on the local network or Tailscale.
-        ITSAppUsesNonExemptEncryption: false
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: net.oxog.deskpilot.ios
+        PRODUCT_BUNDLE_IDENTIFIER: dev.deskpilot.ios
         PRODUCT_NAME: DeskPilot
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         MARKETING_VERSION: "0.1.0"
         CURRENT_PROJECT_VERSION: "1"
         SWIFT_VERSION: "5.0"
@@ -71,6 +71,9 @@ targets:
             exit 1
           fi
           mkdir -p "${resources_dir}/www"
+          cat "${SRCROOT}/Privacy.md" "${SRCROOT}/../../PRIVACY.md" > "${resources_dir}/PRIVACY.md"
+          cp "${SRCROOT}/../../LICENSE" "${resources_dir}/LICENSE"
+          /usr/bin/rsync -a --exclude '.DS_Store' "${panel_src}/../licenses/" "${resources_dir}/licenses/"
           /usr/bin/rsync -a --delete --exclude '.DS_Store' "${panel_src}/" "${resources_dir}/www/"
 
 schemes:

@@ -64,7 +64,7 @@ export const $ = (id) => document.getElementById(id);
 // The native bridge (window.Android) is in every frame, sandboxed widgets included, so each call carries a key that only
 // the panel's own frames receive (MainActivity.bridgeKey). This wrapper adds it.
 const BRIDGE = ['battery', 'buzz', 'haptic', 'is24Hour', 'pcs', 'selectPc', 'forgetPc', 'setBrightness', 'setHomeScreen', 'setOrientation',
-  'setPinned', 'setVolumeKeys', 'setStandby', 'setLanguage', 'transport', 'sensors', 'version', 'canListen', 'listen', 'stopListening', 'cancelListening', 'trackpad', 'canWake', 'wakePc', 'openBridge', 'scanPairing', 'phoneMedia', 'phoneMediaArt', 'phoneMediaControl', 'phoneAudio', 'phoneVolume', 'phoneMute'];
+  'setPinned', 'setVolumeKeys', 'setStandby', 'setLanguage', 'transport', 'sensors', 'version', 'canListen', 'listen', 'stopListening', 'cancelListening', 'trackpad', 'canWake', 'wakePc', 'openBridge', 'showPrivacy', 'scanPairing', 'phoneMedia', 'phoneMediaArt', 'phoneMediaControl', 'phoneAudio', 'phoneVolume', 'phoneMute'];
 export const bridge = typeof Android === 'undefined' ? null : Object.fromEntries(BRIDGE.filter((m) => typeof Android[m] === 'function')
   .map((m) => [m, (...args) => Android[m](window.__deskpilotKey || '', ...args)]));
 const pairPhone = $('pairPhone');
@@ -72,6 +72,15 @@ if (pairPhone && bridge?.scanPairing) {
   pairPhone.hidden = false;
   document.body.classList.add('pair-scan-available');
   pairPhone.addEventListener('click', () => bridge.scanPairing());
+}
+if (bridge?.showPrivacy) {
+  document.querySelectorAll('button.privacy').forEach((button) => {
+    button.hidden = false;
+    button.addEventListener('click', (event) => {
+      event.stopPropagation();
+      bridge.showPrivacy();
+    });
+  });
 }
 if (bridge) mountDeskViewers(API, PANEL_HEADERS);
 // Live preview inside the agent's layout editor: the layout comes from the editor (unsaved), not from the agent.

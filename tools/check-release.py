@@ -9,6 +9,11 @@ app=ET.parse(android_main/'AndroidManifest.xml').find('application')
 ns='{http://schemas.android.com/apk/res/android}'
 assert app.get(ns+'allowBackup') == app.get(ns+'fullBackupContent') == 'false', 'Android backups must be disabled'
 assert app.get(ns+'dataExtractionRules') == '@xml/data_extraction_rules'
+assert app.get(ns+'usesCleartextTraffic') == 'false'
+assert app.get(ns+'networkSecurityConfig') == '@xml/network_security_config'
+network = ET.parse(android_main/'res/xml/network_security_config.xml')
+assert network.find("base-config[@cleartextTrafficPermitted='false']") is not None
+assert network.find(".//*[@cleartextTrafficPermitted='true']") is None
 rules=ET.parse(android_main/'res/xml/data_extraction_rules.xml')
 for mode in ('cloud-backup', 'device-transfer', "cross-platform-transfer[@platform='ios']"):
     assert rules.find(f"{mode}/exclude[@domain='sharedpref'][@path='.']") is not None, f'Pairing preferences exposed in {mode}'
@@ -26,6 +31,8 @@ assert re.fullmatch(r'\d+\.\d+\.\d+',version),version
 gradle=(root/'android/app/build.gradle.kts').read_text()
 assert re.search(r'versionName = "'+re.escape(version)+'"',gradle),'Android version differs'
 assert int(re.search(r'versionCode = (\d+)',gradle)[1])>0
+assert int(re.search(r'targetSdk = (\d+)',gradle)[1]) >= 36
+assert 'applicationId = "dev.deskpilot.panel"' in gradle
 changelog=(root/'CHANGELOG.md').read_text(encoding='utf-8')
 assert re.search(r'^## '+re.escape(version)+r' — \d{4}-\d{2}-\d{2}$',changelog,re.M),'Missing dated release notes'
 widgets=json.loads((root/'agent/DeskPilot.Agent/widgets.json').read_text(encoding='utf-8'))

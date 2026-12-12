@@ -9,7 +9,7 @@ the panel, its widgets and its translations.
 
 ## Requirements
 
-- macOS with Xcode 16 or newer (iOS 16+ simulator or device)
+- macOS with Xcode 26 or newer (iOS 16+ simulator or device)
 - [XcodeGen](https://github.com/yonaskolb/XcodeGen) (`brew install xcodegen`)
 - The desktop agent with **Wi-Fi & Tailscale** enabled, and the phone on the same Wi-Fi or Tailscale network
   for the first pairing (USB reuses that pairing)
@@ -178,7 +178,7 @@ for each attached USB device when the pool has room, and favors the last working
 - The app is a foreground panel. iOS suspends it in the background; polling resumes when it is frontmost.
 - DeskPilot does not register the `deskpilot://` URL scheme on iOS, so a pairing link opened from another app does
   not launch it. Pair by scanning the QR code or pasting the link inside the app.
-- No app icon asset catalog is included yet (the Simulator build uses the default icon).
+- The app uses an opaque 1024-pixel icon and an app-local privacy manifest. Confirm the bundle ID and export compliance in App Store Connect before signing.
 - There is no automatic update mechanism, App Store release or TestFlight build.
 - CI builds the Simulator app. A manual test on an iPhone 16e
   confirmed pairing, panel rendering, and USB-to-Wi-Fi failover with a macOS agent.

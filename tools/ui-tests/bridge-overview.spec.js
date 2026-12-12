@@ -53,4 +53,21 @@ test('an agent from before the bridge says nothing about it, so there is no Phon
 test('without the app there is no Phone bridge button, whatever the agent says', async ({ page }) => {
   await openPanel(page, { app: false, bridge: { clipboard: false, supported: true } });
   await expect(page.locator('#ovBridge')).toBeHidden();
+  await expect(page.locator('#overview .privacy')).toBeHidden();
+});
+
+test('privacy opens via the authenticated panel bridge before and after pairing', async ({ page }) => {
+  await page.addInitScript(() => {
+    window.__deskpilotKey = 'panel-test';
+    window.__privacyCalls = [];
+    window.Android = { showPrivacy: key => window.__privacyCalls.push(key) };
+  });
+  await openPanel(page, { app: false });
+  await page.locator('#overview .privacy').click();
+  await page.evaluate(() => {
+    document.querySelector('#overview').style.display = 'none';
+    document.body.classList.add('offline');
+  });
+  await page.locator('#offline .privacy').click();
+  expect(await page.evaluate(() => window.__privacyCalls)).toEqual(['panel-test', 'panel-test']);
 });

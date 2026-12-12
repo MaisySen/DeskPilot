@@ -1,15 +1,28 @@
 # DeskPilot privacy
 
-## Windows and Android preview
+## Windows and Android
+
+DeskPilot connects your phone to a computer you choose. Pair only with a computer you trust.
+The camera reads the pairing code locally. Dictation uses your selected speech service, which may
+send audio to its provider. You can deny these permissions in Android settings. Optional clipboard
+and notification sharing can expose sensitive information to the paired computer. Leave Phone
+bridge off unless you want that access. Turn it off and revoke notification access to stop sharing.
+
+To delete local phone data, clear DeskPilot storage in Android settings. Remove the phone on the
+computer too. This does not delete copies you saved or data already sent to other services.
+For privacy questions visit https://github.com/MaisySen/DeskPilot/issues without posting personal
+details. See the repository security policy for confidential reports.
 
 DeskPilot stores its Windows settings under `%APPDATA%\DeskPilot` and its logs and installed files under
 `%LOCALAPPDATA%\DeskPilot`. Pairing keys, local authentication files and configuration backups are private.
 Do not include them in support requests. DeskPilot disables upstream installation and automatic updates.
 
-The Android panel sends the PC a short hash of the Android ID, the device model and app and WebView versions
+The Android panel sends the PC a random installation identifier, the device model and app and WebView versions
 to distinguish devices and diagnose compatibility. The app disables Android backup and excludes shared
 preferences containing pairing data from device transfers. Pair a new phone separately. The agent connection
-uses pinned HTTPS on USB and Wi-Fi. A web widget pointed at an HTTP address can still load unencrypted content.
+uses pinned HTTPS on USB and Wi-Fi. Starting with Android build 58, use HTTPS for web widgets. Earlier builds allowed HTTP.
+Build 58 assigns a new random panel identifier on first use. Existing pairings remain stored separately.
+You may need to reassign a device-specific page. Clearing app data removes the identifier and pairings.
 
 Each desk viewer needs a separate code issued on the computer. A code lasts two minutes and works once.
 Access lasts up to ten minutes. Revoking it stops new requests. A phone can retain information already seen.

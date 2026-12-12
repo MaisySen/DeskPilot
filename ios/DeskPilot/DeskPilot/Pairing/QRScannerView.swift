@@ -40,7 +40,7 @@ final class ScannerViewController: UIViewController, AVCaptureMetadataOutputObje
     var onResult: ((String) -> Void)?
 
     private let session = AVCaptureSession()
-    private let sessionQueue = DispatchQueue(label: "net.oxog.deskpilot.scanner")
+    private let sessionQueue = DispatchQueue(label: "dev.deskpilot.scanner")
     private var previewLayer: AVCaptureVideoPreviewLayer?
     private let hint = UILabel()
     private var hasDelivered = false

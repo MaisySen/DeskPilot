@@ -17,6 +17,11 @@ android/.kotlin/
 *.jks
 *.keystore
 *.p12
+*.aab
+*.apk
+*.msix
+*.pfx
+/store/
 
 # Build output
 dist/

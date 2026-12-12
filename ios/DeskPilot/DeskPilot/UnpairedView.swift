@@ -32,6 +32,7 @@ struct UnpairedView: View {
                     steps
                     if let message = pairing.errorMessage { errorBox(message) }
                     buttons
+                    PrivacyButton()
                     footer
                 }
                 .padding(24)

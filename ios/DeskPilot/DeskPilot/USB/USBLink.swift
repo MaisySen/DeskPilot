@@ -32,7 +32,7 @@ final class USBLink: ObservableObject {
     @Published private(set) var isConnected = false
 
     private let token: String
-    private let queue = DispatchQueue(label: "net.oxog.deskpilot.usb")
+    private let queue = DispatchQueue(label: "dev.deskpilot.usb")
     private enum ListenerRole { case host, proxy }
     private var listeners: [ListenerRole: NWListener] = [:]
     private var listenerRetries: [ListenerRole: DispatchWorkItem] = [:]

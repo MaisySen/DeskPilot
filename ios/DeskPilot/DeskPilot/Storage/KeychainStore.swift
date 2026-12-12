@@ -15,7 +15,7 @@ enum KeychainError: LocalizedError {
 /// The only place the pairing token is written. A generic-password item, available after the first unlock and
 /// never migrated to another device by a backup.
 final class KeychainStore {
-    private let service = "net.oxog.deskpilot.ios"
+    private let service = "dev.deskpilot.ios"
     private let account = "paired-computer"
 
     private func baseQuery() -> [String: Any] {

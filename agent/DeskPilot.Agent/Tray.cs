@@ -81,8 +81,13 @@ public sealed class Tray : IHostedService
         var editConfig = menu.Items.Add("", null, (_, _) => Open("notepad.exe", AppPaths.ConfigPath));
         var openLog = menu.Items.Add("", null, (_, _) => Open("notepad.exe", AppPaths.LogPath));
         menu.Items.Add(new ToolStripSeparator());
-        menu.Items.Add(autostart);
-        menu.Items.Add(new ToolStripSeparator());
+        // Store updates replace the versioned install directory. A shortcut to
+        // that executable would go stale and survive package removal.
+        if (!File.Exists(Path.Combine(AppContext.BaseDirectory, "AppxManifest.xml")))
+        {
+            menu.Items.Add(autostart);
+            menu.Items.Add(new ToolStripSeparator());
+        }
         var quit = menu.Items.Add("", null, (_, _) => _life.StopApplication());
         menu.Opening += (_, _) =>
         {

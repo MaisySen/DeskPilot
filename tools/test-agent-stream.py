@@ -206,6 +206,13 @@ class PairAnswer(private val status: Int, private val body: String) : java.net.H
 
 /** The USB pairing refresh: only a 200 answer changes the saved computers, and nothing is saved after close(). */
 fun checkPairRefresh() {
+    val field = AgentLink::class.java.getDeclaredField("deviceId").apply { isAccessible = true }
+    fun identity(ctx: Context) = field.get(AgentLink(ctx)) as String
+    val installation = Context()
+    val id = identity(installation)
+    check(id.matches(Regex("[0-9a-f]{12}")) && identity(installation) == id)
+    check(identity(Context()) != id) { "Two installations share a panel identifier" }
+
     val refresh = AgentLink::class.java.getDeclaredMethod("refreshPairing", java.net.HttpURLConnection::class.java).apply { isAccessible = true }
     val office = JSONArray().put(JSONObject().put("id", "fp1").put("name", "Office").put("hosts", JSONArray(listOf("10.0.0.2"))).put("port", 8766).put("token", "t1")).toString()
     val off = JSONObject().put("pc", "Office").put("enabled", false).toString()

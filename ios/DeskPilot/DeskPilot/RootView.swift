@@ -84,6 +84,7 @@ private struct ComputerOptionsView: View {
                     Text("The desktop agent carries the cable link automatically; keep it running. USB reuses this pairing's certificate and token, so no Wi-Fi network is needed once the app is paired.")
                 }
                 Section {
+                    PrivacyButton()
                     Button("Forget this computer", role: .destructive) {
                         onForget()
                         dismiss()
