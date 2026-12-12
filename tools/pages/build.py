@@ -52,6 +52,8 @@ def build(out):
     (out / 'settings').mkdir()
     shutil.copy(PAGES / 'demo.js', out / 'demo.js')
     (out / 'index.html').write_text(landing_html(), encoding='utf-8')
+    (out / 'privacy').mkdir()
+    shutil.copyfile(PAGES / 'privacy.html', out / 'privacy' / 'index.html')
     for name in ('widgets.json', 'templates.json'): shutil.copy(AGENT / name, out / name)
     shutil.copy(AGENT / 'deskpilot.ico', out / 'favicon.ico')
     shutil.copytree(WWW, out / 'panel', dirs_exist_ok=True, ignore=shutil.ignore_patterns('index.html'))

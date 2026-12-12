@@ -6,6 +6,10 @@ DeskPilot turns an Android phone into a desk panel for a Windows PC.
 
 The panel includes **138 widgets** and **30 templates**.
 
+[Download Beta 3](https://github.com/bidurkhatri/DeskPilot/releases/tag/v0.9.32-beta.3) · [Try the demo](https://bidurkhatri.github.io/DeskPilot/) · [Privacy policy](https://bidurkhatri.github.io/DeskPilot/privacy/)
+
+The Android APK is signed. The Windows beta installer is unsigned. Keep Windows security protections enabled.
+
 ## Connect a phone
 
 Build 59 and later require Android 7.0 or newer. [Beta 2](https://github.com/bidurkhatri/DeskPilot/releases/tag/v0.9.32-beta.2) remains available for Android 5 and 6.

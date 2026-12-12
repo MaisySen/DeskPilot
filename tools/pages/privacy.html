@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Privacy policy · DeskPilot</title>
+<style>
+  :root{color-scheme:light dark;font:17px/1.65 system-ui,sans-serif}
+  body{margin:auto;max-width:44rem;padding:2rem 6vw 5rem}
+  h1,h2{line-height:1.2;letter-spacing:-.025em}h2{margin-top:2rem;font-size:1.35rem}
+  a{color:#006958;text-underline-offset:.2em}nav{display:flex;gap:1.3rem;flex-wrap:wrap}
+  @media(prefers-color-scheme:dark){body{background:#101b29;color:#ddebfa}a{color:#8af0df}}
+</style>
+<nav><a href="../">DeskPilot</a><a href="https://github.com/bidurkhatri/DeskPilot/releases">Downloads</a>
+<a href="https://github.com/bidurkhatri/DeskPilot/issues">Support</a></nav>
+<main>
+<h1>DeskPilot privacy policy</h1>
+<p>12 December 2026 · Android panel and desktop companion · Author <a href="https://github.com/bidurkhatri">bidurkhatri</a></p>
+<p>DeskPilot connects a phone to a computer you choose. You do not need a DeskPilot account.
+DeskPilot does not operate a hosted dashboard, collect analytics or sell personal data.
+Your computer serves the panel directly. Pair only with a computer you trust.</p>
+<h2>Pairing and device data</h2>
+<p>The camera scans the pairing code locally. Compare the codes on both devices.
+The panel sends its random installation identifier, model and software versions to the computer
+for device-specific layouts and compatibility. Device status, system readings and enabled widget
+content travel between the paired devices. The connection uses HTTPS with a pinned certificate
+over USB or paired Wi-Fi. USB requires debugging authorization. Shared Wi-Fi does not.</p>
+<h2>Optional access</h2>
+<ul>
+<li>Dictation uses the speech service selected on your phone. It may send audio to its provider.
+You can revoke microphone and camera access in Android settings.</li>
+<li>When you enable Phone bridge on a supported computer, clipboard text and selected notifications
+can appear on that computer. The clipboard service can remain connected in the background and
+restart after reboot while enabled. Notification access lets the app read notifications.
+Contacts permission can supply a caller name. Disable sharing in Phone bridge and revoke notification
+access and contacts permission in Android settings to stop access.</li>
+<li>Phone media access uses the notification listener to read playback information locally.
+You can turn it off separately.</li>
+<li>Desktop and VS Code viewers can show sensitive images. The GitHub viewer can display account
+names and private repository information from selected accounts via the computer's GitHub CLI.
+Each viewer needs a separate one-time code. Revoke access on the computer. Revocation cannot
+erase information already seen or copied.</li>
+</ul>
+<h2>Third-party connections</h2>
+<p>Widgets and connected services can receive your IP address and the information required
+for a request, such as a selected city's coordinates for weather, a song title for lyrics,
+or account-specific requests for an integration. External web widgets load content from their
+configured HTTPS sites. Providers apply their own retention and privacy policies.
+Remove widgets and disconnect accounts you no longer need. The desktop beta disables automatic
+updates. See the <a href="https://github.com/bidurkhatri/DeskPilot/blob/main/PRIVACY.md">integration and storage reference</a>
+for details about specific services.</p>
+<h2>Retention and removal</h2>
+<p>The phone keeps settings, pairing information and widget caches locally. Clear DeskPilot
+storage in Android settings to remove them. Remove the pairing from the computer as well.
+The Windows companion keeps settings and backups in <code>%APPDATA%\DeskPilot</code> and logs
+and application state in <code>%LOCALAPPDATA%\DeskPilot</code>. After quitting and uninstalling,
+remove any remaining DeskPilot data folders if you want to erase those records.
+Revoke external service access with the provider. Local deletion does not erase provider records,
+backups or copies you chose to keep.</p>
+<h2>Privacy questions</h2>
+<p>Contact the maintainer through <a href="https://github.com/bidurkhatri/DeskPilot/issues">DeskPilot support</a>.
+Use the <a href="https://github.com/bidurkhatri/DeskPilot/security/policy">security policy</a> for confidential reports.
+Never post pairing codes, tokens, screen contents, logs or private account details publicly.</p>
+</main>
+</html>
