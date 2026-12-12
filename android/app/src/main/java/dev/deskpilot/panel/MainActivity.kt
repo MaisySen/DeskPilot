@@ -27,7 +27,6 @@ import android.os.VibrationEffect
 import android.os.Vibrator
 import android.text.format.DateFormat
 import android.util.Log
-import android.view.Gravity
 import android.view.InputDevice
 import android.view.KeyEvent
 import android.view.MotionEvent
@@ -36,7 +35,7 @@ import android.view.ViewGroup
 import android.view.WindowInsets
 import android.view.WindowInsetsController
 import android.view.WindowManager
-import android.widget.TextView
+import android.widget.Button
 import android.widget.Toast
 import android.webkit.JavascriptInterface
 import android.webkit.ConsoleMessage
@@ -68,7 +67,8 @@ class MainActivity : Activity(), SensorEventListener {
 
     private lateinit var web: WebView
     /** False when Android could not start its WebView (#385): the activity then only shows why. */
-    private val hasWeb get() = ::web.isInitialized
+    private var rendererGone = false
+    private val hasWeb get() = ::web.isInitialized && !rendererGone
     private val panelLanguageTag = Regex("auto|[a-z]{2}(-[A-Za-z]{2,4})?")
     private val panelPreferences by lazy { getSharedPreferences("panel-ui", MODE_PRIVATE) }
 
@@ -80,7 +80,7 @@ class MainActivity : Activity(), SensorEventListener {
     }
     // Set first in onDestroy: dictation and stream callbacks already queued on the UI thread then skip the destroyed WebView.
     private var destroyed = false
-    private val dictation by lazy { Dictation(this) { script -> if (!destroyed) web.evaluateJavascript(script, null) } }
+    private val dictation by lazy { Dictation(this) { script -> if (!destroyed && hasWeb) web.evaluateJavascript(script, null) } }
     private lateinit var link: AgentLink
     private lateinit var stream: AgentStream
     private var pairingScannerOpen = false
@@ -429,21 +429,12 @@ class MainActivity : Activity(), SensorEventListener {
         stream = AgentStream(link) { event, data ->
             markHostAnswer()   // a beat on the live stream is proof of life too
             val js = "window.onAgentStream && window.onAgentStream(${JSONObject.quote(event)}, ${JSONObject.quote(data)})"
-            runOnUiThread { if (!destroyed) web.evaluateJavascript(js, null) }
+            runOnUiThread { if (!destroyed && hasWeb) web.evaluateJavascript(js, null) }
         }
 
         web = try { WebView(this) } catch (e: Exception) {
-            // Some Android 5.1 vendor systems cannot start any WebView update ("Invalid reflection", #385): say so
-            // instead of crashing at every launch.
             Log.e("DeskPilot", "WebView failed to start", e)
-            setContentView(TextView(this).apply {
-                text = getString(R.string.webview_failed)
-                setTextColor(0xFFFFFFFF.toInt())
-                setBackgroundColor(0xFF000000.toInt())
-                textSize = 20f
-                gravity = Gravity.CENTER
-                setPadding(48, 48, 48, 48)
-            })
+            showPanelRecovery()
             return
         }
         web.setBackgroundColor(0xFF000000.toInt())
@@ -475,6 +466,22 @@ class MainActivity : Activity(), SensorEventListener {
             }
         }
         web.webViewClient = object : WebViewClient() {
+            override fun onRenderProcessGone(view: WebView, detail: android.webkit.RenderProcessGoneDetail): Boolean {
+                if (view !== web || rendererGone || destroyed) return true
+                rendererGone = true
+                resumed = false
+                PhoneMediaMonitor.onChange = null
+                sensors?.unregisterListener(this@MainActivity)
+                dictation.cancel(0)
+                stream.stop()
+                link.trackpadSocket.close()
+                (view.parent as? ViewGroup)?.removeView(view)
+                view.destroy()
+                // A crashed renderer must never be reused. Avoid automatic crash loops.
+                showPanelRecovery()
+                return true
+            }
+
             override fun shouldInterceptRequest(view: WebView, request: WebResourceRequest): WebResourceResponse? {
                 val url = request.url
                 // Also cover pre-N devices without network security configuration.
@@ -651,7 +658,7 @@ class MainActivity : Activity(), SensorEventListener {
     private var mouseAsFinger = false
 
     override fun dispatchTouchEvent(event: MotionEvent): Boolean {
-        if (Build.VERSION.SDK_INT < 23 || event.getToolType(0) != MotionEvent.TOOL_TYPE_MOUSE)
+        if (event.getToolType(0) != MotionEvent.TOOL_TYPE_MOUSE)
             return super.dispatchTouchEvent(event)
         if (event.actionMasked == MotionEvent.ACTION_DOWN)
             mouseAsFinger = event.buttonState and (MotionEvent.BUTTON_SECONDARY or MotionEvent.BUTTON_TERTIARY) == 0
@@ -686,7 +693,7 @@ class MainActivity : Activity(), SensorEventListener {
      * turned into a finger, so its button events go to the page as they are.
      */
     override fun dispatchGenericMotionEvent(event: MotionEvent): Boolean {
-        if (Build.VERSION.SDK_INT >= 23 && mouseAsFinger && event.getToolType(0) == MotionEvent.TOOL_TYPE_MOUSE &&
+        if (mouseAsFinger && event.getToolType(0) == MotionEvent.TOOL_TYPE_MOUSE &&
             (event.actionMasked == MotionEvent.ACTION_BUTTON_PRESS || event.actionMasked == MotionEvent.ACTION_BUTTON_RELEASE) &&
             event.actionButton == MotionEvent.BUTTON_PRIMARY
         ) {
@@ -715,11 +722,19 @@ class MainActivity : Activity(), SensorEventListener {
     @Deprecated("Deprecated in Java")
     override fun onBackPressed() {
         // Kiosk behaviour: Back does not leave the app, it returns to the first page.
-        if (!hasWeb) return super.onBackPressed() // nothing to return to without the panel
+        if (!hasWeb) return finish() // nothing to return to without the panel
         returnToFirstPage()
     }
 
+    private fun showPanelRecovery() {
+        setContentView(Button(this).apply {
+            setText(R.string.webview_failed)
+            setOnClickListener { recreate() }
+        })
+    }
+
     private fun returnToFirstPage() {
+        if (!hasWeb) return finish()
         web.evaluateJavascript("window.onAndroidBack && window.onAndroidBack()", null)
     }
 
@@ -801,6 +816,7 @@ class MainActivity : Activity(), SensorEventListener {
      * goes dark, and waking the night screen with a wave of the hand. Light is passed on when it changes noticeably.
      */
     override fun onSensorChanged(e: SensorEvent) {
+        if (!hasWeb || destroyed || !resumed) return
         when (e.sensor.type) {
             Sensor.TYPE_LIGHT -> {
                 val lux = e.values[0]
@@ -835,13 +851,8 @@ class MainActivity : Activity(), SensorEventListener {
     private fun panelBootstrap(): String {
         val configuration = resources.configuration
         val languages = JSONArray()
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
-            val locales = configuration.locales
-            for (index in 0 until locales.size()) languages.put(locales[index].toLanguageTag())
-        } else {
-            @Suppress("DEPRECATION")
-            languages.put(configuration.locale.toLanguageTag())
-        }
+        val locales = configuration.locales
+        for (index in 0 until locales.size()) languages.put(locales[index].toLanguageTag())
         // only the panel itself, never a frame: a widget's frame keeps the panel's origin with allow-same-origin if its
         // page navigates to the panel's own address, and the origin rule alone would give that frame the key too
         return "if(window.top===window){window.__deskpilotKey='$bridgeKey';window.__deskpilotLanguages=$languages;}"
@@ -969,7 +980,7 @@ class MainActivity : Activity(), SensorEventListener {
         @JavascriptInterface
         fun haptic(key: String) {
             if (!ok(key)) return
-            val v = getSystemService(Context.VIBRATOR_SERVICE) as Vibrator? ?: return
+            val v = getSystemService(Vibrator::class.java) ?: return
             if (!v.hasVibrator()) return
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) v.vibrate(VibrationEffect.createOneShot(14, VibrationEffect.DEFAULT_AMPLITUDE))
             else @Suppress("DEPRECATION") v.vibrate(14)
@@ -979,7 +990,7 @@ class MainActivity : Activity(), SensorEventListener {
         @JavascriptInterface
         fun buzz(key: String, pattern: String) {
             if (!ok(key)) return
-            val v = getSystemService(Context.VIBRATOR_SERVICE) as Vibrator? ?: return
+            val v = getSystemService(Vibrator::class.java) ?: return
             val timings = pattern.split(',').mapNotNull { it.trim().toLongOrNull() }.toLongArray()
             if (!v.hasVibrator() || timings.isEmpty()) return
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) v.vibrate(VibrationEffect.createWaveform(timings, -1))
@@ -1080,8 +1091,7 @@ class MainActivity : Activity(), SensorEventListener {
             if (!ok(key)) return
             runOnUiThread {
                 val am = getSystemService(Context.ACTIVITY_SERVICE) as ActivityManager
-                val pinned = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) am.lockTaskModeState != ActivityManager.LOCK_TASK_MODE_NONE
-                    else @Suppress("DEPRECATION") am.isInLockTaskMode
+                val pinned = am.lockTaskModeState != ActivityManager.LOCK_TASK_MODE_NONE
                 try { if (on && !pinned) startLockTask() else if (!on && pinned) stopLockTask() } catch (_: Exception) {}
             }
         }

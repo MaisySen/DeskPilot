@@ -2,6 +2,7 @@ package dev.deskpilot.panel
 
 import android.content.ComponentName
 import android.content.Context
+import android.content.pm.PackageManager
 import android.graphics.Bitmap
 import android.media.AudioManager
 import android.media.MediaMetadata
@@ -39,7 +40,7 @@ object PhoneMediaMonitor {
     }
 
     // all of these change on the main thread only (onMain); the volatile ones are also read from the page's JavaScript thread
-    private var context: Context? = null
+    private var packages: PackageManager? = null
     private var manager: MediaSessionManager? = null
     private var sessionsListener: MediaSessionManager.OnActiveSessionsChangedListener? = null
     private var held: List<Held> = emptyList()
@@ -83,13 +84,13 @@ object PhoneMediaMonitor {
     }
 
     private fun start(app: Context, component: ComponentName) {
-        if (context != null && sessionsListener != null) return // already running
+        if (packages != null && sessionsListener != null) return // already running
         stop()
         try {
             val m = app.getSystemService(Context.MEDIA_SESSION_SERVICE) as? MediaSessionManager ?: return
             val listener = MediaSessionManager.OnActiveSessionsChangedListener { adopt(it.orEmpty()) }
             m.addOnActiveSessionsChangedListener(listener, component, main)
-            context = app
+            packages = app.packageManager
             manager = m
             sessionsListener = listener
             adopt(m.getActiveSessions(component))
@@ -104,7 +105,7 @@ object PhoneMediaMonitor {
         try { sessionsListener?.let { manager?.removeOnActiveSessionsChangedListener(it) } } catch (_: Exception) {}
         sessionsListener = null
         manager = null
-        context = null
+        packages = null
         release()
         chosen = null
         val hadSong = reading.track != null
@@ -140,16 +141,16 @@ object PhoneMediaMonitor {
         PhoneMediaModel.cut(md?.getString(MediaMetadata.METADATA_KEY_TITLE) ?: md?.getString(MediaMetadata.METADATA_KEY_DISPLAY_TITLE))
 
     private fun refresh() {
-        val app = context ?: return
+        val pm = packages ?: return
         if (onChange == null) return // the panel is not on screen: nothing is worked out (it catches up when it comes back)
         val facts = held.map { h ->
             val state = h.state?.state ?: 0
             SessionFacts(h.controller.packageName, PhoneMediaModel.isPlaying(state), PhoneMediaModel.isPaused(state), titleOf(h.metadata).isNotEmpty())
         }
-        val at = PhoneMediaModel.pick(app.packageName, facts)
+        val at = PhoneMediaModel.pick(BuildConfig.APPLICATION_ID, facts)
         val picked = if (at < 0) null else held[at]
         chosen = picked?.controller
-        val track = picked?.let { try { build(app, it) } catch (_: Exception) { null } }
+        val track = picked?.let { try { build(pm, it) } catch (_: Exception) { null } }
         val now = SystemClock.elapsedRealtime()
         val before = reading
         if (!PhoneMediaModel.worthSending(before.track, before.at, track, now)) return
@@ -161,7 +162,7 @@ object PhoneMediaMonitor {
         onChange?.invoke(next)
     }
 
-    private fun build(app: Context, h: Held): PhoneTrack {
+    private fun build(pm: PackageManager, h: Held): PhoneTrack {
         val md = h.metadata
         val st = h.state
         val title = titleOf(md)
@@ -176,7 +177,7 @@ object PhoneMediaMonitor {
             st?.playbackSpeed ?: 1f, playing, dur)
         val canSeek = dur > 0 && known && (st!!.actions and PlaybackState.ACTION_SEEK_TO) != 0L
         val pkg = h.controller.packageName
-        return PhoneTrack(pkg, label(app, pkg), title, artist, album, playing, pos, dur, canSeek,
+        return PhoneTrack(pkg, label(pm, pkg), title, artist, album, playing, pos, dur, canSeek,
             PhoneMediaModel.rate(st?.playbackSpeed ?: 1f), coverFor(pkg, title, artist, album, md))
     }
 
@@ -234,8 +235,8 @@ object PhoneMediaMonitor {
     }
 
     /** The app's name, asked of the package manager once per app. */
-    private fun label(app: Context, pkg: String): String = labels.getOrPut(pkg) {
-        try { app.packageManager.getApplicationLabel(app.packageManager.getApplicationInfo(pkg, 0)).toString() } catch (_: Exception) { pkg }
+    private fun label(pm: PackageManager, pkg: String): String = labels.getOrPut(pkg) {
+        try { pm.getApplicationLabel(pm.getApplicationInfo(pkg, 0)).toString() } catch (_: Exception) { pkg }
     }
 
     private fun audio(app: Context) = app.getSystemService(Context.AUDIO_SERVICE) as AudioManager
@@ -244,7 +245,7 @@ object PhoneMediaMonitor {
     fun audioJson(app: Context): String = try {
         val am = audio(app)
         val volume = am.getStreamVolume(AudioManager.STREAM_MUSIC)
-        val muted = if (Build.VERSION.SDK_INT >= 23) am.isStreamMute(AudioManager.STREAM_MUSIC) else volume == 0
+        val muted = am.isStreamMute(AudioManager.STREAM_MUSIC)
         PhoneMediaModel.audioJson(volume, am.getStreamMaxVolume(AudioManager.STREAM_MUSIC), muted)
     } catch (_: Exception) { "null" }
 
@@ -257,8 +258,8 @@ object PhoneMediaMonitor {
 
     /** Mutes or unmutes the phone's media (Android 6 and later; older systems have no such call that works for an app). */
     fun toggleMute(app: Context): Boolean = try {
-        if (Build.VERSION.SDK_INT < 23) false
-        else { audio(app).adjustStreamVolume(AudioManager.STREAM_MUSIC, AudioManager.ADJUST_TOGGLE_MUTE, 0); true }
+        audio(app).adjustStreamVolume(AudioManager.STREAM_MUSIC, AudioManager.ADJUST_TOGGLE_MUTE, 0)
+        true
     } catch (_: Exception) { false }
 
     /** A button of the Now playing widget pressed while the phone's song is shown. False when nothing is there to control. */

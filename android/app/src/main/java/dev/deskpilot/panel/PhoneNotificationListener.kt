@@ -64,7 +64,7 @@ class PhoneNotificationListener : NotificationListenerService() {
     } catch (_: Exception) { null }
 
     private fun defaultDialer(): String? = try {
-        if (Build.VERSION.SDK_INT >= 23) (getSystemService(Context.TELECOM_SERVICE) as? android.telecom.TelecomManager)?.defaultDialerPackage else null
+        (getSystemService(Context.TELECOM_SERVICE) as? android.telecom.TelecomManager)?.defaultDialerPackage
     } catch (_: Exception) { null }
 
     // Turning the switch off disables this component and Android unbinds it, not always through onListenerDisconnected (and
@@ -83,7 +83,7 @@ class PhoneNotificationListener : NotificationListenerService() {
         PhoneMediaMonitor.stop()
         clearCallState()
         // Android may drop the listener; ask to be bound again while a switch that needs it is on
-        if (Build.VERSION.SDK_INT >= 24 && (BridgePrefs.notificationsEnabled(this) || BridgePrefs.phoneMediaEnabled(this)))
+        if ((BridgePrefs.notificationsEnabled(this) || BridgePrefs.phoneMediaEnabled(this)))
             requestRebind(ComponentName(this, PhoneNotificationListener::class.java))
     }
 

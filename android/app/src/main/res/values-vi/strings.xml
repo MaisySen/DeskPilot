@@ -14,7 +14,7 @@
     <string name="pair_failed_answer">%1$s trả lời mã %2$d.</string>
     <string name="pair_failed_certificate">Máy tính này có chứng chỉ khác với mã QR. Hãy bắt đầu ghép nối lại.</string>
     <string name="ok">OK</string>
-    <string name="webview_failed">Bảng điều khiển không thể chạy trên điện thoại này: Android không khởi động được WebView. Một số điện thoại Android 5 không chạy được các phiên bản WebView mà DeskPilot cần.</string>
+    <string name="webview_failed">WebView đã dừng. Nhấn để tải lại bảng điều khiển.</string>
     <string name="bridge_title">Cầu nối điện thoại</string>
     <string name="bridge_clipboard_switch">Chia sẻ bộ nhớ tạm với Mac</string>
     <string name="bridge_clipboard_help">Văn bản bạn sao chép trên Mac sẽ xuất hiện trên điện thoại này. Để gửi văn bản tới Mac, hãy chọn văn bản rồi chạm “Gửi tới Mac”, dùng Chia sẻ › Gửi tới Mac, hoặc ô Gửi tới Mac trong Cài đặt nhanh. Công tắc Cầu nối điện thoại trên Mac (trong cài đặt DeskPilot trên máy tính) cũng phải bật.</string>

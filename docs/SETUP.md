@@ -1,5 +1,7 @@
 # Install and connect DeskPilot
 
+Build 59 requires Android 7.0 or later. For Android 5 or 6, use the [archived Beta 2 downloads](https://github.com/bidurkhatri/DeskPilot/releases/tag/v0.9.32-beta.2).
+
 Download the Windows installer and Android APK from the same DeskPilot preview or release. For a private preview, use the files provided by the preview owner. Verify the files against the accompanying SHA-256 checksums before installing.
 
 Run the Windows installer and open **DeskPilot** from Start. If the agent is already running, open **Settings** from the DeskPilot tray icon. On Android, open the DeskPilot APK and allow installation from that source if Android prompts you. You can turn that permission off again after installation.

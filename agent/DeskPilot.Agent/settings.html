@@ -2275,7 +2275,7 @@ function optionField(w, o, onValChange) {
         h('li', {}, link('https://github.com/NemesisRE/kiosk-mode', 'kiosk-mode'), ' — ', t('s.hadash.kioskWhat')),
         h('li', {}, h('pre', { style: { margin: '2px 0', userSelect: 'all' } }, FRAME_SETTING), t('s.hadash.frameWhat')));
       return field(h('div', { class: 'row', style: { gap: '8px' } }, select, h('button', { class: 'btn sm', onclick: load }, t('s.js.refresh'))), custom, status, opens,
-        h('div', { class: 'hint' }, t('s.hadash.help'), needs, link('https://github.com/MaisySen/DeskPilot/blob/main/docs/HOME-ASSISTANT.md', t('s.hadash.guide'))));
+        h('div', { class: 'hint' }, t('s.hadash.help'), needs, link('https://github.com/bidurkhatri/DeskPilot/blob/main/docs/HOME-ASSISTANT.md', t('s.hadash.guide'))));
     }
     case 'steam-games': return steamGamesEditor(w, o, set);
     case 'plex-playlists': return plexPlaylistsEditor(w, o, set);

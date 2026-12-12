@@ -36,16 +36,16 @@ USB veya Wi-Fi üzerinden PC istatistikleri, yapay zekâ kodlama oturumları, m�
 Windows, Linux ve macOS. Root, DeskPilot hesabı veya bulut hizmeti gerekmez.</p>
 
 <p align="center">
-  <a href="https://github.com/MaisySen/DeskPilot/"><b>Canlı demoyu dene</b></a> ·
-  <a href="https://github.com/MaisySen/DeskPilot/releases"><b>İndir</b></a> ·
+  <a href="https://github.com/bidurkhatri/DeskPilot/"><b>Canlı demoyu dene</b></a> ·
+  <a href="https://github.com/bidurkhatri/DeskPilot/releases"><b>İndir</b></a> ·
   <a href="#hızlı-başlangıç"><b>Hızlı başlangıç</b></a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/MaisySen/DeskPilot/actions/workflows/build.yml"><img src="https://github.com/MaisySen/DeskPilot/actions/workflows/build.yml/badge.svg" alt="Derleme durumu"></a>
-  <a href="https://github.com/MaisySen/DeskPilot/releases"><img src="https://img.shields.io/github/v/release/MaisySen/DeskPilot?label=release" alt="Son sürüm"></a>
+  <a href="https://github.com/bidurkhatri/DeskPilot/actions/workflows/build.yml"><img src="https://github.com/bidurkhatri/DeskPilot/actions/workflows/build.yml/badge.svg" alt="Derleme durumu"></a>
+  <a href="https://github.com/bidurkhatri/DeskPilot/releases"><img src="https://img.shields.io/github/v/release/bidurkhatri/DeskPilot?label=release" alt="Son sürüm"></a>
   <img src="https://img.shields.io/badge/Windows%20%C2%B7%20Linux%20%C2%B7%20macOS-.NET%2010-512bd4" alt="Windows, Linux, macOS; .NET 10">
-  <img src="https://img.shields.io/badge/Android-5%2B-3ddc84" alt="Android 5+">
+  <img src="https://img.shields.io/badge/Android-7%2B-3ddc84" alt="Android 7+">
   <a href="../LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="MIT lisansı"></a>
 </p>
 
@@ -69,9 +69,9 @@ Model, zamanlama ve token ayrıntıları için bir yapay zekâ oturumuna dokunun
 
 ## Hızlı başlangıç
 
-**Android 5+ telefon** (Android 6 veya üstü önerilir) ve desteklenen bir bilgisayara ihtiyacınız vardır. USB bağlantısı veri kablosu ve USB hata ayıklama kullanır; Wi-Fi eşleştirme ikisi olmadan da çalışır. Sürüm ajanları .NET içerdiğinden ayrıca runtime kurmanız gerekmez.
+**Android 7+ telefon** ve desteklenen bir bilgisayara ihtiyacınız vardır. USB bağlantısı veri kablosu ve USB hata ayıklama kullanır; Wi-Fi eşleştirme ikisi olmadan da çalışır. Sürüm ajanları .NET içerdiğinden ayrıca runtime kurmanız gerekmez.
 
-[DeskPilot · Windows x64 + Android](SETUP.md) · [APK + EXE](https://github.com/MaisySen/DeskPilot/releases)
+[DeskPilot · Windows x64 + Android](SETUP.md) · [APK + EXE](https://github.com/bidurkhatri/DeskPilot/releases)
 
 ## Sayfalar ve şablonlar
 
@@ -152,11 +152,11 @@ python tools/demo-server.py
 
 ## Star History
 
-<a href="https://www.star-history.com/#MaisySen/DeskPilot&Date">
+<a href="https://www.star-history.com/#bidurkhatri/DeskPilot&Date">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=MaisySen/DeskPilot&type=Date&theme=dark">
-    <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=MaisySen/DeskPilot&type=Date">
-    <img alt="MaisySen/DeskPilot yıldız geçmişi" src="https://api.star-history.com/svg?repos=MaisySen/DeskPilot&type=Date">
+    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=bidurkhatri/DeskPilot&type=Date&theme=dark">
+    <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=bidurkhatri/DeskPilot&type=Date">
+    <img alt="bidurkhatri/DeskPilot yıldız geçmişi" src="https://api.star-history.com/svg?repos=bidurkhatri/DeskPilot&type=Date">
   </picture>
 </a>
 

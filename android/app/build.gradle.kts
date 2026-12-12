@@ -47,7 +47,7 @@ val generateTlsTestKey = tasks.register<Exec>("generateDeskPilotTlsTestKey") {
         "-keystore", store, "-storepass", "test-only")
 }
 
-tasks.matching { it.name == "mergeDebugAndroidTestAssets" }.configureEach {
+tasks.matching { it.name == "preDebugAndroidTestBuild" }.configureEach {
     dependsOn(generateTlsTestKey)
 }
 
@@ -68,9 +68,9 @@ android {
 
     defaultConfig {
         applicationId = "dev.deskpilot.panel"
-        minSdk = 21 // Android 5.0; see CONTRIBUTING.md before changing it
+        minSdk = 24 // Android 7.0; see CONTRIBUTING.md before changing it
         targetSdk = 36
-        versionCode = 58
+        versionCode = 59
         versionName = "0.9.32"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
@@ -101,7 +101,8 @@ android {
     }
 
     lint {
-        // Unsupported framework calls can crash old phones before the panel opens.
+        // Keep debug and production builds free of lint regressions.
+        warningsAsErrors = true
         fatal += "NewApi"
     }
 
@@ -116,11 +117,11 @@ android {
 }
 
 dependencies {
-    coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.0.4")
+    coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.5")
     implementation("com.journeyapps:zxing-android-embedded:4.3.0")
-    implementation("androidx.webkit:webkit:1.12.1")
-    androidTestImplementation("androidx.test:runner:1.6.2")
-    androidTestImplementation("androidx.test.ext:junit:1.2.1")
+    implementation("androidx.webkit:webkit:1.18.0")
+    androidTestImplementation("androidx.test:runner:1.7.0")
+    androidTestImplementation("androidx.test.ext:junit:1.3.0")
     testImplementation("junit:junit:4.13.2")
     // android.jar's org.json is a stub on the JVM; the real one lets the unit tests build and read JSON
     testImplementation("org.json:json:20240303")

@@ -481,11 +481,9 @@ class AgentLink(private val context: Context) {
     /**
      * Where a packet for [pc] may leave from: a link on a network the computer is on (its subnet holds one of the
      * computer's stored addresses, so never a café's or a hotel's network) whose Android network can be named, because
-     * the socket is bound to that network and nothing is sent without it. Below API 22 a DatagramSocket cannot be bound
-     * to a network, so there is no link there at all.
+     * the socket is bound to that network and nothing is sent without it.
      */
     private fun wakeTargets(pc: Pc): List<Pair<LanLink, android.net.Network>> {
-        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.LOLLIPOP_MR1) return emptyList()
         return WakePacket.linksOnOwnNetwork(pc.hosts, lanLinks()).mapNotNull { link -> networkOwning(link)?.let { link to it } }
     }
 
@@ -510,7 +508,7 @@ class AgentLink(private val context: Context) {
                     val network = networks.getValue(link)
                     java.net.DatagramSocket().use {
                         // inside use: a bind that fails (Wi-Fi gone since the lookup) must still close the socket
-                        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP_MR1) network.bindSocket(it)
+                        network.bindSocket(it)
                         it.broadcast = true
                         it.send(java.net.DatagramPacket(packet, packet.size, target, WakePacket.PORT))
                     }
@@ -712,14 +710,7 @@ class AgentLink(private val context: Context) {
     }
 
     private fun pinnedFactory(pin: String): SSLSocketFactory {
-        val tm = object : X509TrustManager {
-            override fun checkClientTrusted(chain: Array<X509Certificate>, authType: String) = throw CertificateException()
-            override fun checkServerTrusted(chain: Array<X509Certificate>, authType: String) {
-                val fp = MessageDigest.getInstance("SHA-256").digest(chain[0].encoded).joinToString("") { "%02x".format(it) }
-                if (!fp.equals(pin, ignoreCase = true)) throw CertificateException("certificate does not match the paired PC")
-            }
-            override fun getAcceptedIssuers(): Array<X509Certificate> = arrayOf()
-        }
+        val tm = PinnedAgentTrust(pin)
         return SSLContext.getInstance("TLS").apply { init(null, arrayOf(tm), SecureRandom()) }.socketFactory
     }
 
@@ -901,4 +892,28 @@ class TrackpadSocket(private val link: AgentLink) {
             try { s?.close() } catch (_: Exception) {}
         }
     }
+}
+
+// Each desk has a self-signed certificate. USB provisioning or the confirmed QR supplies
+// its exact leaf digest before the first request. A static CA list cannot express this.
+// Lint flags every custom manager. Keep this exception confined to this verified policy.
+@Suppress("CustomX509TrustManager")
+internal class PinnedAgentTrust(private val pin: String) : X509TrustManager {
+    override fun checkClientTrusted(chain: Array<X509Certificate>, authType: String) {
+        throw CertificateException("client certificates are not supported")
+    }
+
+    override fun checkServerTrusted(chain: Array<X509Certificate>, authType: String) {
+        val leaf = chain.firstOrNull() ?: throw CertificateException("missing desktop certificate")
+        if (pin.length != 64 || pin.any { it !in "0123456789abcdefABCDEF" }) {
+            throw CertificateException("invalid desktop fingerprint")
+        }
+        val expected = ByteArray(32) { i -> pin.substring(2 * i, 2 * i + 2).toInt(16).toByte() }
+        if (!MessageDigest.isEqual(expected, MessageDigest.getInstance("SHA-256").digest(leaf.encoded))) {
+            throw CertificateException("certificate does not match the paired PC")
+        }
+        leaf.checkValidity()
+    }
+
+    override fun getAcceptedIssuers(): Array<X509Certificate> = emptyArray()
 }

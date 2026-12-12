@@ -344,6 +344,17 @@ fun main(args: Array<String>) {
     java.io.FileInputStream(args[0]).use { ks.load(it, "changeit".toCharArray()) }
     val cert = ks.getCertificate(ks.aliases().nextElement())
     val fp = MessageDigest.getInstance("SHA-256").digest(cert.encoded).joinToString("") { "%02x".format(it) }
+    val chain = arrayOf(cert as java.security.cert.X509Certificate)
+    PinnedAgentTrust(fp.uppercase()).checkServerTrusted(chain, "RSA")
+    fun rejected(test: () -> Unit) {
+        try { test(); error("Invalid certificate accepted") } catch (_: java.security.cert.CertificateException) {}
+    }
+    rejected { PinnedAgentTrust(fp).checkServerTrusted(emptyArray(), "RSA") }
+    rejected { PinnedAgentTrust(fp).checkClientTrusted(chain, "RSA") }
+    for (bad in listOf("", "G".repeat(64), "0".repeat(64), fp.drop(1))) {
+        rejected { PinnedAgentTrust(bad).checkServerTrusted(chain, "RSA") }
+    }
+    println("LEAF PIN VERIFIED")
     val kmf = KeyManagerFactory.getInstance(KeyManagerFactory.getDefaultAlgorithm()).apply { init(ks, "changeit".toCharArray()) }
     val ssl = SSLContext.getInstance("TLS").apply { init(kmf.keyManagers, null, null) }
     checkMacRefreshStaysWithItsComputer(ssl, fp)

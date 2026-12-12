@@ -35,8 +35,8 @@
 راقب حالة الحاسوب وجلسات البرمجة بالذكاء الاصطناعي، وتحكّم بالموسيقى باللمس عبر USB أو Wi-Fi.</p>
 
 <p align="center">
-  <a href="https://github.com/MaisySen/DeskPilot/"><b>جرب العرض الحي</b></a> ·
-  <a href="https://github.com/MaisySen/DeskPilot/releases"><b>تنزيل</b></a>
+  <a href="https://github.com/bidurkhatri/DeskPilot/"><b>جرب العرض الحي</b></a> ·
+  <a href="https://github.com/bidurkhatri/DeskPilot/releases"><b>تنزيل</b></a>
 </p>
 
 <p align="center"><img src="screenshots/dashboard.png" width="780" alt="DeskPilot"></p>
@@ -53,9 +53,9 @@
 
 ## البداية السريعة
 
-تحتاج إلى هاتف يعمل بنظام Android 5.0 أو أحدث (يُفضّل Android 6 أو أحدث) وحاسوب مدعوم. يتضمّن الوكيل بيئة تشغيل ‎.NET.
+تحتاج إلى هاتف يعمل بنظام Android 7.0 أو أحدث وحاسوب مدعوم. يتضمّن الوكيل بيئة تشغيل ‎.NET.
 
-[DeskPilot · Windows x64 + Android](SETUP.md) · [APK + EXE](https://github.com/MaisySen/DeskPilot/releases)
+[DeskPilot · Windows x64 + Android](SETUP.md) · [APK + EXE](https://github.com/bidurkhatri/DeskPilot/releases)
 
 ## الخصوصية والأمن
 

@@ -14,7 +14,7 @@
     <string name="pair_failed_answer">Ο %1$s απάντησε %2$d.</string>
     <string name="pair_failed_certificate">Ο υπολογιστής έχει διαφορετικό πιστοποιητικό από τον κωδικό QR. Ξεκινήστε ξανά τη σύζευξη.</string>
     <string name="ok">OK</string>
-    <string name="webview_failed">Ο πίνακας δεν μπορεί να λειτουργήσει σε αυτό το τηλέφωνο: το Android δεν μπόρεσε να ξεκινήσει το WebView. Ορισμένα τηλέφωνα με Android 5 δεν μπορούν να τρέξουν τις εκδόσεις WebView που χρειάζεται το DeskPilot.</string>
+    <string name="webview_failed">Το WebView σταμάτησε. Πατήστε για επαναφόρτωση του πίνακα.</string>
     <string name="bridge_title">Γέφυρα τηλεφώνου</string>
     <string name="bridge_clipboard_switch">Κοινό πρόχειρο με το Mac</string>
     <string name="bridge_clipboard_help">Το κείμενο που αντιγράφεις στο Mac εμφανίζεται σε αυτό το τηλέφωνο. Για να στείλεις κείμενο στο Mac, επίλεξέ το και πάτησε «Αποστολή στο Mac», χρησιμοποίησε Κοινή χρήση › Αποστολή στο Mac ή το πλακίδιο Αποστολή στο Mac στις Γρήγορες ρυθμίσεις. Ο διακόπτης Γέφυρα τηλεφώνου του Mac (στις ρυθμίσεις του DeskPilot στον υπολογιστή) πρέπει επίσης να είναι ενεργός.</string>

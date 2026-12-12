@@ -43,7 +43,7 @@ def main():
 
     xml = ET.Element('locale-config', {'xmlns:android': 'http://schemas.android.com/apk/res/android'})
     for code in cultures:
-        ET.SubElement(xml, 'locale', {'android:name': code})
+        ET.SubElement(xml, 'locale', {'android:name': 'in' if code == 'id' else code})
     ET.indent(xml, space='    ')
     write(ANDROID / 'res/xml/locales_config.xml',
           '<?xml version="1.0" encoding="utf-8"?>\n' + ET.tostring(xml, encoding='unicode') + '\n')

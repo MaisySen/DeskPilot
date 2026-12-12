@@ -73,8 +73,7 @@ object BridgePrefs {
     fun defaultApps(context: Context): Set<String> {
         val apps = HashSet<String>()
         try {
-            if (android.os.Build.VERSION.SDK_INT >= 23)
-                (context.getSystemService(Context.TELECOM_SERVICE) as? android.telecom.TelecomManager)?.defaultDialerPackage?.let { apps.add(it) }
+            (context.getSystemService(Context.TELECOM_SERVICE) as? android.telecom.TelecomManager)?.defaultDialerPackage?.let { apps.add(it) }
         } catch (_: Exception) {}
         try { android.provider.Telephony.Sms.getDefaultSmsPackage(context)?.let { apps.add(it) } } catch (_: Exception) {}
         return apps

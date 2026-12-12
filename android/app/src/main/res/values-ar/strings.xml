@@ -12,7 +12,7 @@
     <string name="pair_failed_answer">ردّ ⁨%1$s⁩ برمز الاستجابة ⁨%2$d⁩.</string>
     <string name="pair_failed_certificate">شهادة الكمبيوتر تختلف عن الشهادة في رمز QR. ابدأ الاقتران من جديد.</string>
     <string name="ok">موافق</string>
-    <string name="webview_failed">لا يمكن تشغيل اللوحة على هذا الهاتف: تعذّر على Android تشغيل WebView. بعض هواتف Android 5 لا تستطيع تشغيل إصدارات WebView التي يحتاجها DeskPilot.</string>
+    <string name="webview_failed">توقف WebView. انقر لإعادة تحميل اللوحة.</string>
     <string name="bridge_title">جسر الهاتف</string>
     <string name="bridge_clipboard_switch">مشاركة الحافظة مع Mac</string>
     <string name="bridge_clipboard_help">يظهر على هذا الهاتف النص الذي تنسخه على Mac. لإرسال نص إلى Mac، حدده ثم اضغط على «إرسال إلى Mac»، أو استخدم مشاركة › إرسال إلى Mac، أو بلاطة «إرسال إلى Mac» في الإعدادات السريعة. ويجب أيضًا تشغيل مفتاح «جسر الهاتف» على Mac (في إعدادات DeskPilot على الكمبيوتر).</string>

@@ -36,16 +36,16 @@
 Windows, Linux και macOS. Χωρίς root, λογαριασμό DeskPilot ή υπηρεσία cloud.</p>
 
 <p align="center">
-  <a href="https://github.com/MaisySen/DeskPilot/"><b>Δοκιμάστε το ζωντανό demo</b></a> ·
-  <a href="https://github.com/MaisySen/DeskPilot/releases"><b>Λήψη</b></a> ·
+  <a href="https://github.com/bidurkhatri/DeskPilot/"><b>Δοκιμάστε το ζωντανό demo</b></a> ·
+  <a href="https://github.com/bidurkhatri/DeskPilot/releases"><b>Λήψη</b></a> ·
   <a href="#γρήγορη-εκκίνηση"><b>Γρήγορη εκκίνηση</b></a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/MaisySen/DeskPilot/actions/workflows/build.yml"><img src="https://github.com/MaisySen/DeskPilot/actions/workflows/build.yml/badge.svg" alt="Κατάσταση build"></a>
-  <a href="https://github.com/MaisySen/DeskPilot/releases"><img src="https://img.shields.io/github/v/release/MaisySen/DeskPilot?label=release" alt="Τελευταία έκδοση"></a>
+  <a href="https://github.com/bidurkhatri/DeskPilot/actions/workflows/build.yml"><img src="https://github.com/bidurkhatri/DeskPilot/actions/workflows/build.yml/badge.svg" alt="Κατάσταση build"></a>
+  <a href="https://github.com/bidurkhatri/DeskPilot/releases"><img src="https://img.shields.io/github/v/release/bidurkhatri/DeskPilot?label=release" alt="Τελευταία έκδοση"></a>
   <img src="https://img.shields.io/badge/Windows%20%C2%B7%20Linux%20%C2%B7%20macOS-.NET%2010-512bd4" alt="Windows, Linux, macOS; .NET 10">
-  <img src="https://img.shields.io/badge/Android-5%2B-3ddc84" alt="Android 5+">
+  <img src="https://img.shields.io/badge/Android-7%2B-3ddc84" alt="Android 7+">
   <a href="../LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="Άδεια MIT"></a>
 </p>
 
@@ -69,9 +69,9 @@ Windows, Linux και macOS. Χωρίς root, λογαριασμό DeskPilot ή 
 
 ## Γρήγορη εκκίνηση
 
-Χρειάζεστε ένα **τηλέφωνο Android 5+** (συνιστάται Android 6 ή νεότερο) και έναν υποστηριζόμενο υπολογιστή. Το USB απαιτεί καλώδιο δεδομένων και εντοπισμό σφαλμάτων USB· η σύζευξη μέσω Wi-Fi δεν χρειάζεται κανένα από τα δύο. Οι πράκτορες των εκδόσεων περιλαμβάνουν το .NET, οπότε δεν χρειάζεται να εγκαταστήσετε το runtime.
+Χρειάζεστε ένα **τηλέφωνο Android 7+** και έναν υποστηριζόμενο υπολογιστή. Το USB απαιτεί καλώδιο δεδομένων και εντοπισμό σφαλμάτων USB· η σύζευξη μέσω Wi-Fi δεν χρειάζεται κανένα από τα δύο. Οι πράκτορες των εκδόσεων περιλαμβάνουν το .NET, οπότε δεν χρειάζεται να εγκαταστήσετε το runtime.
 
-[DeskPilot · Windows x64 + Android](SETUP.md) · [APK + EXE](https://github.com/MaisySen/DeskPilot/releases)
+[DeskPilot · Windows x64 + Android](SETUP.md) · [APK + EXE](https://github.com/bidurkhatri/DeskPilot/releases)
 
 ## Σελίδες & πρότυπα
 
@@ -133,7 +133,7 @@ Windows, Linux και macOS. Χωρίς root, λογαριασμό DeskPilot ή 
 
 Ο πράκτορας χρησιμοποιεί **.NET 10**· η εφαρμογή Android χρησιμοποιεί **Kotlin και WebView** με widgets σε απλή JavaScript.
 Για builds Android, εγκαταστήστε **JDK 17** και **Android SDK Platform 35** (το SDK με το οποίο χτίζεται η εφαρμογή· η ίδια η εφαρμογή
-τρέχει σε Android 5.0, API 21, και νεότερο).
+τρέχει σε Android 7.0, API 24, και νεότερο).
 Δείτε προεπισκόπηση του πάνελ και του επεξεργαστή από τον πηγαίο κώδικα με Python 3, με προσομοιωμένα δεδομένα:
 
 ```sh
@@ -182,11 +182,11 @@ python tools/demo-server.py
 
 ## Ιστορικό αστεριών
 
-<a href="https://www.star-history.com/#MaisySen/DeskPilot&Date">
+<a href="https://www.star-history.com/#bidurkhatri/DeskPilot&Date">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=MaisySen/DeskPilot&type=Date&theme=dark">
-    <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=MaisySen/DeskPilot&type=Date">
-    <img alt="Ιστορικό αστεριών του MaisySen/DeskPilot" src="https://api.star-history.com/svg?repos=MaisySen/DeskPilot&type=Date">
+    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=bidurkhatri/DeskPilot&type=Date&theme=dark">
+    <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=bidurkhatri/DeskPilot&type=Date">
+    <img alt="Ιστορικό αστεριών του bidurkhatri/DeskPilot" src="https://api.star-history.com/svg?repos=bidurkhatri/DeskPilot&type=Date">
   </picture>
 </a>
 

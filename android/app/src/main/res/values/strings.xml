@@ -17,7 +17,7 @@
     <string name="pair_failed_certificate">The computer has a different certificate than the QR code. Start pairing again.</string>
     <string name="ok">OK</string>
     <!-- Shown instead of the panel when Android cannot start its WebView (#385). -->
-    <string name="webview_failed">The panel can\'t run on this phone: Android could not start its WebView. Some Android 5 phones can\'t run the WebView versions DeskPilot needs.</string>
+    <string name="webview_failed">WebView stopped. Tap to reload the panel.</string>
     <!-- Phone bridge (clipboard sharing with the paired Mac): the screen, the service's notification and the send results. -->
     <string name="bridge_title">Phone bridge</string>
     <string name="bridge_clipboard_switch">Share the clipboard with the Mac</string>

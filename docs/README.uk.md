@@ -35,8 +35,8 @@
 Статистика ПК, сеанси програмування з ШІ, музика й сенсорне керування через USB або Wi-Fi.</p>
 
 <p align="center">
-  <a href="https://github.com/MaisySen/DeskPilot/"><b>Спробувати демонстрацію</b></a> ·
-  <a href="https://github.com/MaisySen/DeskPilot/releases"><b>Звантажити</b></a>
+  <a href="https://github.com/bidurkhatri/DeskPilot/"><b>Спробувати демонстрацію</b></a> ·
+  <a href="https://github.com/bidurkhatri/DeskPilot/releases"><b>Звантажити</b></a>
 </p>
 
 <p align="center"><img src="screenshots/dashboard.png" width="780" alt="DeskPilot"></p>
@@ -53,9 +53,9 @@
 
 ## Швидкий запуск
 
-Використовуйте телефон Android 5. 0 або пізнішої версії (рекомендується Android 6 або пізнішою) і комп’ ютер, який підтримує цю версію. Агент включає середовище виконання . NET.
+Використовуйте телефон Android 7.0 або пізнішої версії і комп’ ютер, який підтримує цю версію. Агент включає середовище виконання . NET.
 
-[DeskPilot · Windows x64 + Android](SETUP.md) · [APK + EXE](https://github.com/MaisySen/DeskPilot/releases)
+[DeskPilot · Windows x64 + Android](SETUP.md) · [APK + EXE](https://github.com/bidurkhatri/DeskPilot/releases)
 
 ## Конфіденційність і безпека
 

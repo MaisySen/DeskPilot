@@ -12,7 +12,7 @@
     <string name="pair_failed_answer">%1$s respondeu a %2$d .</string>
     <string name="pair_failed_certificate">O computador tem um certificado diferente do código QR. Inicie o emparelhamento novamente.</string>
     <string name="ok">OK</string>
-    <string name="webview_failed">O painel não pode funcionar neste telemóvel: o Android não conseguiu iniciar o WebView. Alguns telemóveis com Android 5 não conseguem executar as versões do WebView de que o DeskPilot precisa.</string>
+    <string name="webview_failed">O WebView parou. Toque para recarregar o painel.</string>
     <string name="bridge_title">Ponte do telemóvel</string>
     <string name="bridge_clipboard_switch">Partilhar a área de transferência com o Mac</string>
     <string name="bridge_clipboard_help">O texto que copia no Mac aparece neste telemóvel. Para enviar texto para o Mac, selecione-o e toque em «Enviar para o Mac», use Partilhar › Enviar para o Mac ou o mosaico Enviar para o Mac nas Definições rápidas. O interruptor Ponte do telemóvel do Mac (nas definições do DeskPilot no computador) também tem de estar ativado.</string>

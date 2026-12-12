@@ -2,7 +2,7 @@
 
 # Installation and connections
 
-[DeskPilot source](https://github.com/MaisySen/DeskPilot)
+[DeskPilot source](https://github.com/bidurkhatri/DeskPilot)
 
 [Quick start](#quick-start) · [Wi-Fi & Tailscale](#wi-fi--tailscale) · [Updates](#updates) · [FAQ & troubleshooting](#faq--troubleshooting)
 

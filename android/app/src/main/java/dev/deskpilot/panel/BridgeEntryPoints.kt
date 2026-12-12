@@ -3,7 +3,6 @@ package dev.deskpilot.panel
 import android.content.ComponentName
 import android.content.Context
 import android.content.pm.PackageManager
-import android.os.Build
 
 /**
  * "Send to Mac" appears in the text-selection menu, the Share sheet and the Quick Settings tile list, a long press on a
@@ -25,9 +24,8 @@ object BridgeEntryPoints {
     /** Safe to call on every resume: a component already in the wanted state is not touched (each change is written to disk). */
     fun setEnabled(context: Context, on: Boolean) {
         val pm = context.packageManager
-        val names = mutableListOf(SendToMacActivity::class.java.name, BridgeBootReceiver::class.java.name, TILE_PREFERENCES)
-        // by name, and only from Android 7: the tile class extends TileService, which older systems do not have
-        if (Build.VERSION.SDK_INT >= 24) names += "dev.deskpilot.panel.SendClipboardTile"
+        val names = listOf(SendToMacActivity::class.java.name, BridgeBootReceiver::class.java.name,
+            TILE_PREFERENCES, SendClipboardTile::class.java.name)
         for (name in names) setComponent(pm, ComponentName(context.packageName, name), on)
     }
 

@@ -27,7 +27,7 @@ struct PrivacyButton: View {
     private static let policy: String = {
         guard let file = Bundle.main.url(forResource: "PRIVACY", withExtension: "md"),
               let text = try? String(contentsOf: file, encoding: .utf8) else {
-            return "See the privacy policy at https://github.com/MaisySen/DeskPilot/blob/main/PRIVACY.md"
+            return "See the privacy policy at https://github.com/bidurkhatri/DeskPilot/blob/main/PRIVACY.md"
         }
         return text
     }()

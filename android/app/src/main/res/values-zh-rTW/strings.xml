@@ -12,7 +12,7 @@
     <string name="pair_failed_answer">%1$s 傳回回應代碼 %2$d。</string>
     <string name="pair_failed_certificate">電腦的憑證與 QR 碼中的憑證不符。請重新開始配對。</string>
     <string name="ok">確定</string>
-    <string name="webview_failed">面板無法在這支手機上執行：Android 無法啟動 WebView。部分 Android 5 手機無法執行 DeskPilot 需要的 WebView 版本。</string>
+    <string name="webview_failed">WebView 已停止。點一下以重新載入面板。</string>
     <string name="bridge_title">手機橋接</string>
     <string name="bridge_clipboard_switch">與 Mac 共享剪貼簿</string>
     <string name="bridge_clipboard_help">你在 Mac 上複製的文字會出現在這支手機上。要把文字傳送到 Mac，請選取文字並點一下「傳送到 Mac」，或使用「分享 › 傳送到 Mac」，也可使用快速設定中的「傳送到 Mac」圖塊。Mac 上的「手機橋接」開關（在電腦的 DeskPilot 設定中）也必須開啟。</string>

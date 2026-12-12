@@ -35,8 +35,8 @@
 ดูสถานะพีซี เซสชันเขียนโค้ดด้วย AI และเพลง พร้อมควบคุมด้วยการสัมผัสผ่าน USB หรือ Wi-Fi</p>
 
 <p align="center">
-  <a href="https://github.com/MaisySen/DeskPilot/"><b>ลองดูตัวอย่างสด</b></a> ·
-  <a href="https://github.com/MaisySen/DeskPilot/releases"><b>ดาวน์โหลด</b></a>
+  <a href="https://github.com/bidurkhatri/DeskPilot/"><b>ลองดูตัวอย่างสด</b></a> ·
+  <a href="https://github.com/bidurkhatri/DeskPilot/releases"><b>ดาวน์โหลด</b></a>
 </p>
 
 <p align="center"><img src="screenshots/dashboard.png" width="780" alt="DeskPilot"></p>
@@ -53,9 +53,9 @@
 
 ## เริ่มเร็ว
 
-ใช้โทรศัพท์ Android 5.0 หรือรุ่นใหม่กว่า (แนะนำให้ใช้ Android 6) และคอมพิวเตอร์ที่รองรับ
+ใช้โทรศัพท์ Android 7.0 หรือรุ่นใหม่กว่า และคอมพิวเตอร์ที่รองรับ
 
-[DeskPilot · Windows x64 + Android](SETUP.md) · [APK + EXE](https://github.com/MaisySen/DeskPilot/releases)
+[DeskPilot · Windows x64 + Android](SETUP.md) · [APK + EXE](https://github.com/bidurkhatri/DeskPilot/releases)
 
 ## ความเป็นส่วนตัวและความปลอดภัย
 

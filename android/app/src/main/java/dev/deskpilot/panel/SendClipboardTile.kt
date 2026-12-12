@@ -6,11 +6,8 @@ import android.content.Intent
 import android.os.Build
 import android.service.quicksettings.Tile
 import android.service.quicksettings.TileService
-import androidx.annotation.RequiresApi
 
 /** A Quick Settings tile that sends the phone's clipboard to the Mac. It has no state of its own. */
-// RequiresApi: the app may install below Android 7, where Quick Settings tiles don't exist (like PanelTile)
-@RequiresApi(Build.VERSION_CODES.N)
 class SendClipboardTile : TileService() {
     override fun onStartListening() {
         qsTile?.apply {

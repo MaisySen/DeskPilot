@@ -36,16 +36,16 @@ Statistiques PC, sessions de code IA, musique et commandes tactiles via USB ou W
 Windows, Linux et macOS. Sans root, sans compte DeskPilot et sans service cloud.</p>
 
 <p align="center">
-  <a href="https://github.com/MaisySen/DeskPilot/"><b>Essayer la démo</b></a> ·
-  <a href="https://github.com/MaisySen/DeskPilot/releases"><b>Télécharger</b></a> ·
+  <a href="https://github.com/bidurkhatri/DeskPilot/"><b>Essayer la démo</b></a> ·
+  <a href="https://github.com/bidurkhatri/DeskPilot/releases"><b>Télécharger</b></a> ·
   <a href="#démarrage-rapide"><b>Démarrage rapide</b></a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/MaisySen/DeskPilot/actions/workflows/build.yml"><img src="https://github.com/MaisySen/DeskPilot/actions/workflows/build.yml/badge.svg" alt="Statut du build"></a>
-  <a href="https://github.com/MaisySen/DeskPilot/releases"><img src="https://img.shields.io/github/v/release/MaisySen/DeskPilot?label=release" alt="Dernière version"></a>
+  <a href="https://github.com/bidurkhatri/DeskPilot/actions/workflows/build.yml"><img src="https://github.com/bidurkhatri/DeskPilot/actions/workflows/build.yml/badge.svg" alt="Statut du build"></a>
+  <a href="https://github.com/bidurkhatri/DeskPilot/releases"><img src="https://img.shields.io/github/v/release/bidurkhatri/DeskPilot?label=release" alt="Dernière version"></a>
   <img src="https://img.shields.io/badge/Windows%20%C2%B7%20Linux%20%C2%B7%20macOS-.NET%2010-512bd4" alt="Windows, Linux, macOS; .NET 10">
-  <img src="https://img.shields.io/badge/Android-5%2B-3ddc84" alt="Android 5+">
+  <img src="https://img.shields.io/badge/Android-7%2B-3ddc84" alt="Android 7+">
   <a href="../LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="Licence MIT"></a>
 </p>
 
@@ -65,7 +65,7 @@ DeskPilot associe une **application Android** plein écran à un léger **agent 
 
 ## Démarrage rapide
 
-[DeskPilot · Windows x64 + Android](SETUP.md) · [APK + EXE](https://github.com/MaisySen/DeskPilot/releases)
+[DeskPilot · Windows x64 + Android](SETUP.md) · [APK + EXE](https://github.com/bidurkhatri/DeskPilot/releases)
 
 ## Documentation
 

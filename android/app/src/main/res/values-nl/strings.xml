@@ -12,7 +12,7 @@
     <string name="pair_failed_answer">%1$s heeft geantwoord op %2$d .</string>
     <string name="pair_failed_certificate">De computer heeft een ander certificaat dan de code QR. Begin opnieuw met koppelen.</string>
     <string name="ok">OK</string>
-    <string name="webview_failed">Het paneel kan niet op deze telefoon draaien: Android kon zijn WebView niet starten. Sommige Android 5-telefoons kunnen de WebView-versies die DeskPilot nodig heeft niet uitvoeren.</string>
+    <string name="webview_failed">WebView is gestopt. Tik om het paneel opnieuw te laden.</string>
     <string name="bridge_title">Telefoonbrug</string>
     <string name="bridge_clipboard_switch">Klembord delen met de Mac</string>
     <string name="bridge_clipboard_help">Tekst die je op de Mac kopieert, verschijnt op deze telefoon. Om tekst naar de Mac te sturen, selecteer je hem en tik je op ‘Naar Mac sturen’, gebruik je Delen › Naar Mac sturen of de tegel Naar Mac sturen in Snelle instellingen. De schakelaar Telefoonbrug van de Mac (in de DeskPilot-instellingen op de computer) moet ook aan staan.</string>

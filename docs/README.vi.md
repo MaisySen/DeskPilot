@@ -36,14 +36,14 @@ Thông số PC, các phiên lập trình bằng AI, nhạc và điều khiển c
 Windows, Linux và macOS. Không cần root, tài khoản DeskPilot hay dịch vụ đám mây.</p>
 
 <p align="center">
-  <a href="https://github.com/MaisySen/DeskPilot/"><b>Dùng thử bản demo trực tiếp</b></a> ·
-  <a href="https://github.com/MaisySen/DeskPilot/releases"><b>Tải xuống</b></a> ·
+  <a href="https://github.com/bidurkhatri/DeskPilot/"><b>Dùng thử bản demo trực tiếp</b></a> ·
+  <a href="https://github.com/bidurkhatri/DeskPilot/releases"><b>Tải xuống</b></a> ·
   <a href="#bắt-đầu-nhanh"><b>Bắt đầu nhanh</b></a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/MaisySen/DeskPilot/actions/workflows/build.yml"><img src="https://github.com/MaisySen/DeskPilot/actions/workflows/build.yml/badge.svg" alt="Trạng thái bản dựng"></a>
-  <a href="https://github.com/MaisySen/DeskPilot/releases"><img src="https://img.shields.io/github/v/release/MaisySen/DeskPilot?label=release" alt="Bản phát hành mới nhất"></a>
+  <a href="https://github.com/bidurkhatri/DeskPilot/actions/workflows/build.yml"><img src="https://github.com/bidurkhatri/DeskPilot/actions/workflows/build.yml/badge.svg" alt="Trạng thái bản dựng"></a>
+  <a href="https://github.com/bidurkhatri/DeskPilot/releases"><img src="https://img.shields.io/github/v/release/bidurkhatri/DeskPilot?label=release" alt="Bản phát hành mới nhất"></a>
   <img src="https://img.shields.io/badge/Windows%20%C2%B7%20Linux%20%C2%B7%20macOS-.NET%2010-512bd4" alt="Windows, Linux, macOS; .NET 10">
   <img src="https://img.shields.io/badge/Android-7%2B-3ddc84" alt="Android 7+">
   <a href="../LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="Giấy phép MIT"></a>
@@ -71,7 +71,7 @@ Chạm vào một phiên AI để xem chi tiết về mô hình, thời gian và
 
 Bạn cần một chiếc **điện thoại Android 7+** và một máy tính được hỗ trợ. USB dùng cáp dữ liệu và gỡ lỗi USB; ghép nối qua Wi-Fi thì không cần cả hai thứ đó. Các agent bản phát hành đã kèm sẵn .NET, nên bạn không cần cài thêm runtime.
 
-[DeskPilot · Windows x64 + Android](SETUP.md) · [APK + EXE](https://github.com/MaisySen/DeskPilot/releases)
+[DeskPilot · Windows x64 + Android](SETUP.md) · [APK + EXE](https://github.com/bidurkhatri/DeskPilot/releases)
 
 ## Trang & mẫu
 
@@ -182,11 +182,11 @@ Những người đã thử nghiệm DeskPilot trên phần cứng của chính 
 
 ## Lịch sử ngôi sao
 
-<a href="https://www.star-history.com/#MaisySen/DeskPilot&Date">
+<a href="https://www.star-history.com/#bidurkhatri/DeskPilot&Date">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=MaisySen/DeskPilot&type=Date&theme=dark">
-    <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=MaisySen/DeskPilot&type=Date">
-    <img alt="Lịch sử ngôi sao của MaisySen/DeskPilot" src="https://api.star-history.com/svg?repos=MaisySen/DeskPilot&type=Date">
+    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=bidurkhatri/DeskPilot&type=Date&theme=dark">
+    <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=bidurkhatri/DeskPilot&type=Date">
+    <img alt="Lịch sử ngôi sao của bidurkhatri/DeskPilot" src="https://api.star-history.com/svg?repos=bidurkhatri/DeskPilot&type=Date">
   </picture>
 </a>
 

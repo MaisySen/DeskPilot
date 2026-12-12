@@ -36,16 +36,16 @@ Statistici PC, sesiuni de programare cu AI, muzică și comenzi tactile prin USB
 Windows, Linux și macOS. Fără root, fără cont DeskPilot și fără serviciu cloud.</p>
 
 <p align="center">
-  <a href="https://github.com/MaisySen/DeskPilot/"><b>Încearcă demo-ul interactiv</b></a> ·
-  <a href="https://github.com/MaisySen/DeskPilot/releases"><b>Descarcă</b></a> ·
+  <a href="https://github.com/bidurkhatri/DeskPilot/"><b>Încearcă demo-ul interactiv</b></a> ·
+  <a href="https://github.com/bidurkhatri/DeskPilot/releases"><b>Descarcă</b></a> ·
   <a href="#pornire-rapidă"><b>Pornire rapidă</b></a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/MaisySen/DeskPilot/actions/workflows/build.yml"><img src="https://github.com/MaisySen/DeskPilot/actions/workflows/build.yml/badge.svg" alt="Build status"></a>
-  <a href="https://github.com/MaisySen/DeskPilot/releases"><img src="https://img.shields.io/github/v/release/MaisySen/DeskPilot?label=release" alt="Latest release"></a>
+  <a href="https://github.com/bidurkhatri/DeskPilot/actions/workflows/build.yml"><img src="https://github.com/bidurkhatri/DeskPilot/actions/workflows/build.yml/badge.svg" alt="Build status"></a>
+  <a href="https://github.com/bidurkhatri/DeskPilot/releases"><img src="https://img.shields.io/github/v/release/bidurkhatri/DeskPilot?label=release" alt="Latest release"></a>
   <img src="https://img.shields.io/badge/Windows%20%C2%B7%20Linux%20%C2%B7%20macOS-.NET%2010-512bd4" alt="Windows, Linux, macOS; .NET 10">
-  <img src="https://img.shields.io/badge/Android-5%2B-3ddc84" alt="Android 5+">
+  <img src="https://img.shields.io/badge/Android-7%2B-3ddc84" alt="Android 7+">
   <a href="../LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="MIT license"></a>
 </p>
 
@@ -73,11 +73,11 @@ Claude Code sau OpenCode, ca să răspunzi cu **Allow**, **Deny** (și **Always 
 
 ## Pornire rapidă
 
-Ai nevoie de un **telefon cu Android 5+** (recomandat Android 6 sau mai nou) și de un computer compatibil. Conexiunea USB necesită un
+Ai nevoie de un **telefon cu Android 7+** și de un computer compatibil. Conexiunea USB necesită un
 cablu de date și depanarea USB; asocierea prin Wi-Fi funcționează fără ele. Agenții din versiunile publicate includ .NET, deci nu trebuie
 să instalezi mediul de rulare.
 
-[DeskPilot · Windows x64 + Android](SETUP.md) · [APK + EXE](https://github.com/MaisySen/DeskPilot/releases)
+[DeskPilot · Windows x64 + Android](SETUP.md) · [APK + EXE](https://github.com/bidurkhatri/DeskPilot/releases)
 
 ## Pagini și șabloane
 
@@ -155,7 +155,7 @@ Agentul folosește **.NET 10**; aplicația Android folosește **Kotlin și un We
 Aplicația iOS opțională este SwiftUI + `WKWebView` și refolosește resursele panoului Android; vezi
 [ios/DeskPilot/README.md](../ios/DeskPilot/README.md).
 Pentru build-uri Android, instalează **JDK 17** și **Android SDK Platform 35** (SDK-ul cu care este compilată aplicația; aplicația
-în sine rulează pe Android 5.0, API 21, și mai nou).
+în sine rulează pe Android 7.0, API 24, și mai nou).
 Previzualizează panoul și editorul din sursă cu Python 3, folosind date simulate:
 
 ```sh
@@ -205,11 +205,11 @@ Persoane care au testat DeskPilot pe propriul hardware:
 
 ## Istoricul stelelor
 
-<a href="https://www.star-history.com/#MaisySen/DeskPilot&Date">
+<a href="https://www.star-history.com/#bidurkhatri/DeskPilot&Date">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=MaisySen/DeskPilot&type=Date&theme=dark">
-    <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=MaisySen/DeskPilot&type=Date">
-    <img alt="Star history of MaisySen/DeskPilot" src="https://api.star-history.com/svg?repos=MaisySen/DeskPilot&type=Date">
+    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=bidurkhatri/DeskPilot&type=Date&theme=dark">
+    <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=bidurkhatri/DeskPilot&type=Date">
+    <img alt="Star history of bidurkhatri/DeskPilot" src="https://api.star-history.com/svg?repos=bidurkhatri/DeskPilot&type=Date">
   </picture>
 </a>
 

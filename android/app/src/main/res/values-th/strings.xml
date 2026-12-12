@@ -12,7 +12,7 @@
     <string name="pair_failed_answer">%1$s ส่งรหัสตอบกลับ %2$d</string>
     <string name="pair_failed_certificate">ใบรับรองของคอมพิวเตอร์ไม่ตรงกับข้อมูลในรหัส QR โปรดเริ่มจับคู่ใหม่</string>
     <string name="ok">ตกลง</string>
-    <string name="webview_failed">แผงไม่สามารถทำงานบนโทรศัพท์เครื่องนี้ได้: Android ไม่สามารถเริ่ม WebView ได้ โทรศัพท์ Android 5 บางรุ่นไม่สามารถใช้ WebView เวอร์ชันที่ DeskPilot ต้องการได้</string>
+    <string name="webview_failed">WebView หยุดทำงาน แตะเพื่อโหลดแผงใหม่</string>
     <string name="bridge_title">สะพานเชื่อมโทรศัพท์</string>
     <string name="bridge_clipboard_switch">แชร์คลิปบอร์ดกับ Mac</string>
     <string name="bridge_clipboard_help">ข้อความที่คุณคัดลอกบน Mac จะปรากฏบนโทรศัพท์เครื่องนี้ หากต้องการส่งข้อความไปยัง Mac ให้เลือกข้อความแล้วแตะ “ส่งไปยัง Mac” ใช้แชร์ › ส่งไปยัง Mac หรือไทล์ส่งไปยัง Mac ในการตั้งค่าด่วน สวิตช์สะพานเชื่อมโทรศัพท์บน Mac (ในการตั้งค่า DeskPilot บนคอมพิวเตอร์) ต้องเปิดอยู่ด้วย</string>

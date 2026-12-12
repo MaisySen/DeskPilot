@@ -35,8 +35,8 @@
 Stav počítače, relace programování s AI, hudba a dotykové ovládání přes USB nebo Wi-Fi.</p>
 
 <p align="center">
-  <a href="https://github.com/MaisySen/DeskPilot/"><b>Vyzkoušejte živé demo</b></a> ·
-  <a href="https://github.com/MaisySen/DeskPilot/releases"><b>Stáhnout</b></a>
+  <a href="https://github.com/bidurkhatri/DeskPilot/"><b>Vyzkoušejte živé demo</b></a> ·
+  <a href="https://github.com/bidurkhatri/DeskPilot/releases"><b>Stáhnout</b></a>
 </p>
 
 <p align="center"><img src="screenshots/dashboard.png" width="780" alt="DeskPilot"></p>
@@ -53,9 +53,9 @@ Stav počítače, relace programování s AI, hudba a dotykové ovládání pře
 
 ## Rychlý start
 
-Používejte telefon Android 5.0 nebo novější (doporučeno je Android 6 nebo novější) a podporovaný počítač.Agent obsahuje runtime .NET.
+Používejte telefon Android 7.0 nebo novější a podporovaný počítač.Agent obsahuje runtime .NET.
 
-[DeskPilot · Windows x64 + Android](SETUP.md) · [APK + EXE](https://github.com/MaisySen/DeskPilot/releases)
+[DeskPilot · Windows x64 + Android](SETUP.md) · [APK + EXE](https://github.com/bidurkhatri/DeskPilot/releases)
 
 ## Ochrana soukromí a bezpečnost
 

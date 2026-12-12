@@ -35,8 +35,8 @@
 USB または Wi-Fi で接続し、PC の状態や AI コーディングセッション、音楽を表示。タッチ操作にも対応します。</p>
 
 <p align="center">
-  <a href="https://github.com/MaisySen/DeskPilot/"><b>ライブデモを試してみる</b></a> ·
-  <a href="https://github.com/MaisySen/DeskPilot/releases"><b>ダウンロード</b></a>
+  <a href="https://github.com/bidurkhatri/DeskPilot/"><b>ライブデモを試してみる</b></a> ·
+  <a href="https://github.com/bidurkhatri/DeskPilot/releases"><b>ダウンロード</b></a>
 </p>
 
 <p align="center"><img src="screenshots/dashboard.png" width="780" alt="DeskPilot"></p>
@@ -53,9 +53,9 @@ USB または Wi-Fi で接続し、PC の状態や AI コーディングセッ�
 
 ## クイックスタート
 
-Android 5.0 以降のスマートフォン（Android 6 以降を推奨）と、対応するパソコンが必要です。.NET ランタイムはエージェントに含まれています。
+Android 7.0 以降のスマートフォンと、対応するパソコンが必要です。.NET ランタイムはエージェントに含まれています。
 
-[DeskPilot · Windows x64 + Android](SETUP.md) · [APK + EXE](https://github.com/MaisySen/DeskPilot/releases)
+[DeskPilot · Windows x64 + Android](SETUP.md) · [APK + EXE](https://github.com/bidurkhatri/DeskPilot/releases)
 
 ## プライバシーとセキュリティ
 

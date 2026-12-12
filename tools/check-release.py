@@ -71,7 +71,7 @@ def check_languages():
     assert set(re.findall(r'"([\w-]+)"', saved_codes)) == codes | {'auto'}
     culture = {code: 'zh-Hans' if code == 'zh' else code for code in codes}
     android_config = ET.parse(res / 'xml/locales_config.xml').getroot()
-    assert {n.attrib['{http://schemas.android.com/apk/res/android}name'] for n in android_config} == set(culture.values())
+    assert {n.attrib['{http://schemas.android.com/apk/res/android}name'] for n in android_config} == {('in' if c == 'id' else c) for c in culture.values()}
     csproj = (agent / 'DeskPilot.Agent.csproj').read_text(encoding='utf-8')
     windows_codes = re.findall(r'<SatelliteResourceLanguages>(.*?)</SatelliteResourceLanguages>', csproj)[-1]
     assert set(windows_codes.split(';')) == set(culture.values())

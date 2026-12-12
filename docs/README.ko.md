@@ -35,8 +35,8 @@
 USB 또는 Wi-Fi로 연결해 PC 상태, AI 코딩 세션, 음악을 확인하고 터치로 제어할 수 있습니다.</p>
 
 <p align="center">
-  <a href="https://github.com/MaisySen/DeskPilot/"><b>라이브 데모를 시도해 보세요</b></a> ·
-  <a href="https://github.com/MaisySen/DeskPilot/releases"><b>다운로드</b></a>
+  <a href="https://github.com/bidurkhatri/DeskPilot/"><b>라이브 데모를 시도해 보세요</b></a> ·
+  <a href="https://github.com/bidurkhatri/DeskPilot/releases"><b>다운로드</b></a>
 </p>
 
 <p align="center"><img src="screenshots/dashboard.png" width="780" alt="DeskPilot"></p>
@@ -53,9 +53,9 @@ USB 또는 Wi-Fi로 연결해 PC 상태, AI 코딩 세션, 음악을 확인하�
 
 ## 빠른 시작
 
-Android 5.0 이상의 전화(Android 6 이상이 권장됨)와 지원되는 컴퓨터를 사용합니다. 에이전트에는 .NET 런타임이 포함됩니다.
+Android 7.0 이상의 전화와 지원되는 컴퓨터를 사용합니다. 에이전트에는 .NET 런타임이 포함됩니다.
 
-[DeskPilot · Windows x64 + Android](SETUP.md) · [APK + EXE](https://github.com/MaisySen/DeskPilot/releases)
+[DeskPilot · Windows x64 + Android](SETUP.md) · [APK + EXE](https://github.com/bidurkhatri/DeskPilot/releases)
 
 ## 개인정보 보호 및 보안
 

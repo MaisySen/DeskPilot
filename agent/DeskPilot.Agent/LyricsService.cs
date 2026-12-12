@@ -47,7 +47,7 @@ public sealed partial class LyricsService : IDisposable
             MaxResponseContentBufferSize = 2 * 1024 * 1024, // a song's lyrics are a few KB; a search answer is a short list
         };
         // LRCLIB asks clients to say who they are
-        _http.DefaultRequestHeaders.UserAgent.ParseAdd($"DeskPilot/{AppPaths.Version} (+https://github.com/MaisySen/DeskPilot)");
+        _http.DefaultRequestHeaders.UserAgent.ParseAdd($"DeskPilot/{AppPaths.Version} (+https://github.com/bidurkhatri/DeskPilot)");
     }
 
     /// <summary>

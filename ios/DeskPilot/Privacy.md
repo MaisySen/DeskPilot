@@ -10,5 +10,5 @@ as well. Forgetting a computer does not remove data you already sent to it.
 
 Web widgets and services you choose can contact external providers. Review the
 shared service descriptions below. Android permissions and Android-only features
-do not apply on iOS. For support visit https://github.com/MaisySen/DeskPilot/issues.
+do not apply on iOS. For support visit https://github.com/bidurkhatri/DeskPilot/issues.
 Keep pairing links, codes and personal details out of public reports.

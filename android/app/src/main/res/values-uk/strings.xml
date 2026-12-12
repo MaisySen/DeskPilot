@@ -12,7 +12,7 @@
     <string name="pair_failed_answer">%1$s повернув код відповіді %2$d.</string>
     <string name="pair_failed_certificate">Сертифікат комп’ютера відрізняється від сертифіката в QR-коді. Почніть створення пари ще раз.</string>
     <string name="ok">OK</string>
-    <string name="webview_failed">Панель не може працювати на цьому телефоні: Android не зміг запустити WebView. Деякі телефони з Android 5 не можуть запускати версії WebView, потрібні DeskPilot.</string>
+    <string name="webview_failed">WebView зупинено. Торкніться, щоб перезавантажити панель.</string>
     <string name="bridge_title">Міст із телефоном</string>
     <string name="bridge_clipboard_switch">Спільний буфер обміну з Mac</string>
     <string name="bridge_clipboard_help">Текст, скопійований на Mac, з\'являється на цьому телефоні. Щоб надіслати текст на Mac, виділіть його й торкніться «Надіслати на Mac», скористайтеся Поділитися › Надіслати на Mac або плиткою «Надіслати на Mac» у швидких налаштуваннях. Перемикач «Міст із телефоном» на Mac (у налаштуваннях DeskPilot на комп\'ютері) також має бути ввімкнено.</string>

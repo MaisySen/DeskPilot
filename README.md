@@ -1,10 +1,14 @@
 # DeskPilot
 
+DeskPilot author · [bidurkhatri](https://github.com/bidurkhatri)
+
 DeskPilot turns an Android phone into a desk panel for a Windows PC.
 
 The panel includes **138 widgets** and **30 templates**.
 
 ## Connect a phone
+
+Build 59 and later require Android 7.0 or newer. [Beta 2](https://github.com/bidurkhatri/DeskPilot/releases/tag/v0.9.32-beta.2) remains available for Android 5 and 6.
 
 Install the DeskPilot Windows installer and Android APK from the same DeskPilot preview or release. See [installation and connection steps](docs/SETUP.md). The Windows agent opens settings from its tray menu. Install the APK manually until DeskPilot has a verified update channel.
 
@@ -19,4 +23,4 @@ Remote Desktop and VS Code show read-only views of the primary Windows display a
 
 ## Development
 
-Build from an isolated checkout. Use .NET 10 for the Windows agent and Java 17 with Android SDK platform 35 for Android. Inno Setup 6 is used for the Windows installer. See [development notes](docs/DEVELOPMENT.md) for build and signing details. Use `assembleDebug` for local Android testing. Release builds require a DeskPilot signing key, which must be kept outside the source tree.
+Build from an isolated checkout. Use .NET 10 for the Windows agent and Java 17 with Android SDK platform 36 for Android. Inno Setup 6 is used for the Windows installer. See [development notes](docs/DEVELOPMENT.md) for build and signing details. Use `assembleDebug` for local Android testing. Release builds require a DeskPilot signing key, which must be kept outside the source tree.

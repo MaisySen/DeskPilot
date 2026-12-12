@@ -35,8 +35,8 @@
 Estatísticas do PC, sessões de programação com IA, música e controles por toque via USB ou Wi-Fi.</p>
 
 <p align="center">
-  <a href="https://github.com/MaisySen/DeskPilot/"><b>Experimente a demonstração ao vivo</b></a> ·
-  <a href="https://github.com/MaisySen/DeskPilot/releases"><b>Baixar</b></a>
+  <a href="https://github.com/bidurkhatri/DeskPilot/"><b>Experimente a demonstração ao vivo</b></a> ·
+  <a href="https://github.com/bidurkhatri/DeskPilot/releases"><b>Baixar</b></a>
 </p>
 
 <p align="center"><img src="screenshots/dashboard.png" width="780" alt="DeskPilot"></p>
@@ -53,9 +53,9 @@ Estatísticas do PC, sessões de programação com IA, música e controles por t
 
 ## Quick start
 
-Use um telefone Android 5.0 ou posterior (recomenda-se o Android 6 ou posterior) e um computador com suporte.O agente inclui o tempo de execução do .NET.
+Use um telefone Android 7.0 ou posterior e um computador com suporte.O agente inclui o tempo de execução do .NET.
 
-[DeskPilot · Windows x64 + Android](SETUP.md) · [APK + EXE](https://github.com/MaisySen/DeskPilot/releases)
+[DeskPilot · Windows x64 + Android](SETUP.md) · [APK + EXE](https://github.com/bidurkhatri/DeskPilot/releases)
 
 ## Privacidade e segurança
 

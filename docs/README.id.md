@@ -35,8 +35,8 @@
 Lihat statistik PC, sesi pemrograman AI, dan musik serta gunakan kontrol sentuh melalui USB atau Wi-Fi.</p>
 
 <p align="center">
-  <a href="https://github.com/MaisySen/DeskPilot/"><b>Coba demo langsung</b></a> ·
-  <a href="https://github.com/MaisySen/DeskPilot/releases"><b>Muat turun</b></a>
+  <a href="https://github.com/bidurkhatri/DeskPilot/"><b>Coba demo langsung</b></a> ·
+  <a href="https://github.com/bidurkhatri/DeskPilot/releases"><b>Muat turun</b></a>
 </p>
 
 <p align="center"><img src="screenshots/dashboard.png" width="780" alt="DeskPilot"></p>
@@ -53,9 +53,9 @@ Lihat statistik PC, sesi pemrograman AI, dan musik serta gunakan kontrol sentuh 
 
 ## Mulai cepat
 
-Gunakan telepon Android 5.0 atau lebih baru (Android 6 atau lebih baru direkomendasikan) dan komputer yang didukung. Agen ini termasuk runtime .NET.
+Gunakan telepon Android 7.0 atau lebih baru dan komputer yang didukung. Agen ini termasuk runtime .NET.
 
-[DeskPilot · Windows x64 + Android](SETUP.md) · [APK + EXE](https://github.com/MaisySen/DeskPilot/releases)
+[DeskPilot · Windows x64 + Android](SETUP.md) · [APK + EXE](https://github.com/bidurkhatri/DeskPilot/releases)
 
 ## Privasi dan keamanan
 

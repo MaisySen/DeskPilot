@@ -11,10 +11,10 @@ with tempfile.TemporaryDirectory() as tmp:
     generator = pathlib.Path(shutil.copyfile(GENERATOR, pathlib.Path(tmp, GENERATOR.name)))
     version = '0.0.1'
     subprocess.run([sys.executable, str(generator), version, 'a' * 64], check=True)
-    directory = pathlib.Path(tmp, 'manifests/m/MaisySen/DeskPilot', version)
-    locale = (directory / 'MaisySen.DeskPilot.locale.en-US.yaml').read_text(encoding='utf-8')
-    installer = (directory / 'MaisySen.DeskPilot.installer.yaml').read_text(encoding='utf-8')
-    notes = f'ReleaseNotesUrl: https://github.com/MaisySen/DeskPilot/releases/tag/v{version}'
+    directory = pathlib.Path(tmp, 'manifests/b/bidurkhatri/DeskPilot', version)
+    locale = (directory / 'bidurkhatri.DeskPilot.locale.en-US.yaml').read_text(encoding='utf-8')
+    installer = (directory / 'bidurkhatri.DeskPilot.installer.yaml').read_text(encoding='utf-8')
+    notes = f'ReleaseNotesUrl: https://github.com/bidurkhatri/DeskPilot/releases/tag/v{version}'
     assert notes in locale.splitlines(), 'WinGet default locale must carry the release notes URL'
     assert notes not in installer.splitlines(), 'WinGet installer has no release notes field'
     print('PASS: WinGet release notes live in the default locale')

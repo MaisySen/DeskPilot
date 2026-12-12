@@ -11,7 +11,8 @@
     <AssemblyName>DeskPilotAgent</AssemblyName>
     <RootNamespace>DeskPilot.Agent</RootNamespace>
     <Product>DeskPilot</Product>
-    <Company>DeskPilot</Company>
+    <Company>bidurkhatri</Company>
+    <Authors>bidurkhatri</Authors>
     <Description>DeskPilot desktop agent for the Android desk panel over USB or Wi-Fi.</Description>
     <Version>0.9.32</Version>
     <SatelliteResourceLanguages>en</SatelliteResourceLanguages>

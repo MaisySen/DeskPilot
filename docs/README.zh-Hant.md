@@ -35,8 +35,8 @@
 透過 USB 或 Wi-Fi 檢視電腦資訊、AI 程式開發工作階段和音樂，並使用觸控操作。</p>
 
 <p align="center">
-  <a href="https://github.com/MaisySen/DeskPilot/"><b>試試現場演示</b></a> ·
-  <a href="https://github.com/MaisySen/DeskPilot/releases"><b>下載</b></a>
+  <a href="https://github.com/bidurkhatri/DeskPilot/"><b>試試現場演示</b></a> ·
+  <a href="https://github.com/bidurkhatri/DeskPilot/releases"><b>下載</b></a>
 </p>
 
 <p align="center"><img src="screenshots/dashboard.png" width="780" alt="DeskPilot"></p>
@@ -53,9 +53,9 @@
 
 ## 快速入門
 
-使用 Android 5.0 或更高版本的手機(建議使用 Android 6 或更高版 本)和受支持的電腦。
+使用 Android 7.0 或更高版本的手機和受支持的電腦。
 
-[DeskPilot · Windows x64 + Android](SETUP.md) · [APK + EXE](https://github.com/MaisySen/DeskPilot/releases)
+[DeskPilot · Windows x64 + Android](SETUP.md) · [APK + EXE](https://github.com/bidurkhatri/DeskPilot/releases)
 
 ## 隱私和安全
 

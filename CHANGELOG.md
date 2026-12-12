@@ -597,7 +597,7 @@ selection fit side by side, device batteries refresh faster, and a phone that is
   computer. **Update the agent and the phone app together**: an older app can't use USB with this agent, and the
   settings page offers its update. If an app you don't trust was ever on the panel phone, pair Wi-Fi again and make a
   new webhook key, and renew the Home Assistant, Discord and other tokens in the settings
-  ([GHSA-j6qc-pm3p-fhg7](https://github.com/MaisySen/DeskPilot/security/advisories/GHSA-j6qc-pm3p-fhg7)).
+  ([GHSA-j6qc-pm3p-fhg7](https://github.com/bidurkhatri/DeskPilot/security/advisories/GHSA-j6qc-pm3p-fhg7)).
 
 **Widgets**
 - Audio mixers on Windows: one control per app instead of one per Windows audio session. An app that plays on two
@@ -1222,8 +1222,8 @@ missing. This release also adds OLED burn-in protection and Pomodoro sequences w
   - **Compatibility**: existing widgets keep working as before, including a timer that is running during the update.
 
 **Setup**
-- One-step installers: `irm https://raw.githubusercontent.com/MaisySen/DeskPilot/main/setup.ps1 | iex` on Windows,
-  `curl -fsSL https://raw.githubusercontent.com/MaisySen/DeskPilot/main/setup.sh | bash` on Linux and macOS. They
+- One-step installers: `irm https://raw.githubusercontent.com/bidurkhatri/DeskPilot/main/setup.ps1 | iex` on Windows,
+  `curl -fsSL https://raw.githubusercontent.com/bidurkhatri/DeskPilot/main/setup.sh | bash` on Linux and macOS. They
   download the latest release and check its checksum (and its build provenance with a signed-in GitHub CLI). They
   install adb and the optional helpers when missing, after asking, then the agent and start at login. They can also
   put the app on a phone over USB, with step-by-step help for USB debugging, and finally start DeskPilot. Warnings
@@ -1410,7 +1410,7 @@ recorded proof.
   stores the page it displays.
 
 **Web demo and tooling**
-- The [live demo](https://github.com/MaisySen/DeskPilot/) shows all 30 templates and answers like the agent: the
+- The [live demo](https://github.com/bidurkhatri/DeskPilot/) shows all 30 templates and answers like the agent: the
   phone-facing settings without commands, working volume, media, process and Control Deck controls, the same
   refusals and error texts. The landing page takes its widget and template counts and the version from the sources.
 - `install.ps1` stops when the build fails instead of starting the previous version; the APK installer reports
@@ -1716,7 +1716,7 @@ or `webcal://` link) in Settings › General; the new Agenda widget lists the co
 next event. Recurring events, time zones and moved or cancelled occurrences are handled. A rule can react to "a
 calendar event is on" (e.g. show an on-air sign during meetings). The feed addresses never leave the computer.
 
-**Distribution.** A Scoop bucket in the repository (`scoop bucket add deskpilot https://github.com/MaisySen/DeskPilot`),
+**Distribution.** A Scoop bucket in the repository (`scoop bucket add deskpilot https://github.com/bidurkhatri/DeskPilot`),
 winget manifests ready for winget-pkgs, and a release workflow that builds everything on GitHub, publishes it with
 checksums and updates both. Agents installed this way put the app on the phone from Settings › General ›
 *Install the phone app*.
@@ -1738,7 +1738,7 @@ the panel, and the panel can become the phone's home app, so it starts by itself
 longer opens a second live stream after a quick pause and resume; `install.ps1 -Apk` rebuilds the APK when the app's
 sources are newer than the one in `dist\` (new `-BuildApk` forces it).
 
-**Live demo.** <https://github.com/MaisySen/DeskPilot/> runs the real panel and layout editor in the browser with
+**Live demo.** <https://github.com/bidurkhatri/DeskPilot/> runs the real panel and layout editor in the browser with
 made-up data.
 
 ## 0.6.2 — 2026-11-07

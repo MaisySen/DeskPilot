@@ -1,6 +1,6 @@
 # DeskPilot development
 
-Use .NET SDK 10, Java 17, Android SDK platform 35 and build tools 35.0.0. Install Inno Setup 6.3 or later to build the Windows installer.
+Use .NET SDK 10, Java 17, Android SDK platform 36 and build tools 36.0.0. Install Inno Setup 6.3 or later to build the Windows installer.
 
 ## Run the checks
 

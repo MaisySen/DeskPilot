@@ -35,8 +35,8 @@
 USB या Wi-Fi से जुड़कर PC की स्थिति, AI कोडिंग सेशन और संगीत देखें, और टच से नियंत्रण करें।</p>
 
 <p align="center">
-  <a href="https://github.com/MaisySen/DeskPilot/"><b>लाइव डेमो का प्रयास करें</b></a> ·
-  <a href="https://github.com/MaisySen/DeskPilot/releases"><b>डाउनलोड</b></a>
+  <a href="https://github.com/bidurkhatri/DeskPilot/"><b>लाइव डेमो का प्रयास करें</b></a> ·
+  <a href="https://github.com/bidurkhatri/DeskPilot/releases"><b>डाउनलोड</b></a>
 </p>
 
 <p align="center"><img src="screenshots/dashboard.png" width="780" alt="DeskPilot"></p>
@@ -53,9 +53,9 @@ USB या Wi-Fi से जुड़कर PC की स्थिति, AI क�
 
 ## त्वरित प्रारंभ
 
-एक प्रयोग करें Android 5.0या बाद में phone (Android 6 या बाद में अनुशंसित) और एक समर्थित कंप्यूटर. एजेंट में .NET रनटाइम शामिल है.
+एक प्रयोग करें Android 7.0या बाद में phone और एक समर्थित कंप्यूटर. एजेंट में .NET रनटाइम शामिल है.
 
-[DeskPilot · Windows x64 + Android](SETUP.md) · [APK + EXE](https://github.com/MaisySen/DeskPilot/releases)
+[DeskPilot · Windows x64 + Android](SETUP.md) · [APK + EXE](https://github.com/bidurkhatri/DeskPilot/releases)
 
 ## गोपनीयता तथा सुरक्षा
 

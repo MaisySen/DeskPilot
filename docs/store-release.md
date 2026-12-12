@@ -1,6 +1,6 @@
 # DeskPilot store release
 
-Keep the current beta available until both stores have reviewed the replacement.
+Google Play is the only target for this release. The Windows companion remains available from [GitHub Releases](https://github.com/bidurkhatri/DeskPilot/releases). Keep Beta 2 available for Android 5 and 6.
 Record the source commit, tool versions, signer fingerprints and package hashes
 for each submission. Never attach keystores, pairing codes, logs or real accounts.
 
@@ -32,7 +32,7 @@ Use HTTPS for web widgets. Some optional phone features require specific platfor
    test one-time codes, expiry and revocation. Exclude real desktops and account
    data from screenshots and review videos.
 4. Test USB separately. Update an existing beta without uninstalling. Check
-   pairing and saved pages. Build 58 replaces the previous panel identifier,
+   pairing and saved pages. Build 58 and later replace the previous panel identifier,
    so the device may need its page assigned again.
 
 ## Google Play
@@ -63,7 +63,7 @@ Use HTTPS for web widgets. Some optional phone features require specific platfor
   Supply current phone and tablet screenshots, launcher artwork and feature graphic.
   Complete any account-specific testing requirement before production rollout.
 
-## Microsoft Store
+## Deferred Microsoft Store work
 
 Publish the self-contained Windows x64 agent to a clean directory. From the
 repository root, exercise packaging without creating a publisher identity:
@@ -86,7 +86,7 @@ screenshots, pricing, support and privacy details. An unsigned standalone
 installer is excluded from production distribution. See the
 [Microsoft Store publishing guide](https://learn.microsoft.com/en-us/windows/apps/publish/get-started).
 
-## Apple App Store
+## Deferred Apple App Store work
 
 The companion targets iPhone and iPad. Pair over shared Wi-Fi first. USB on
 iOS reuses that pairing. Keep Android-specific claims out of the Apple listing.

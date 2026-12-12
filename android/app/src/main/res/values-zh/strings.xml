@@ -12,7 +12,7 @@
     <string name="pair_failed_answer">%1$s 答复 %2$d.</string>
     <string name="pair_failed_certificate">计算机的证书与 QR 代码不同。 重新开始配对。</string>
     <string name="ok">好的</string>
-    <string name="webview_failed">面板无法在这部手机上运行：Android 无法启动 WebView。部分 Android 5 手机无法运行 DeskPilot 所需的 WebView 版本。</string>
+    <string name="webview_failed">WebView 已停止。点按以重新加载面板。</string>
     <string name="bridge_title">手机桥接</string>
     <string name="bridge_clipboard_switch">与 Mac 共享剪贴板</string>
     <string name="bridge_clipboard_help">你在 Mac 上复制的文字会出现在这部手机上。要把文字发送到 Mac，请选中文字并点按“发送到 Mac”，或使用“分享 › 发送到 Mac”，也可使用快速设置里的“发送到 Mac”磁贴。Mac 上的“手机桥接”开关（在电脑的 DeskPilot 设置中）也必须打开。</string>

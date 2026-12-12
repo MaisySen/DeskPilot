@@ -35,11 +35,11 @@
         android:fullBackupContent="false"
         android:dataExtractionRules="@xml/data_extraction_rules"
         android:icon="@mipmap/ic_launcher"
-        android:roundIcon="@mipmap/ic_launcher"
         android:label="DeskPilot"
         android:networkSecurityConfig="@xml/network_security_config"
         android:supportsRtl="true"
         android:localeConfig="@xml/locales_config"
+        tools:targetApi="33"
         android:theme="@style/Theme.DeskPanel">
 
         <!-- The USB key (UsbKey.kt) for the computer's "adb shell content query". DUMP is held by the adb shell and can't
@@ -55,8 +55,7 @@
             android:name=".MainActivity"
             android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboard|keyboardHidden|navigation|uiMode|density"
             android:exported="true"
-            android:launchMode="singleTask"
-            android:screenOrientation="sensorLandscape">
+            android:launchMode="singleTask">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
@@ -143,8 +142,7 @@
             android:exported="true"
             android:icon="@drawable/ic_tile"
             android:label="@string/bridge_send_to_mac"
-            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE"
-            tools:targetApi="n">
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
             <intent-filter>
                 <action android:name="android.service.quicksettings.action.QS_TILE" />
             </intent-filter>
@@ -180,16 +178,13 @@
             </intent-filter>
         </receiver>
 
-        <!-- Quick Settings tile (Edit tiles › DeskPilot): opens the panel. Tiles exist from Android 7.0; below that the
-             service is disabled (values/bools.xml vs values-v24). -->
+        <!-- Quick Settings tile (Edit tiles › DeskPilot): opens the panel. -->
         <service
             android:name=".PanelTile"
-            android:enabled="@bool/quick_settings_tile"
             android:exported="true"
             android:icon="@drawable/ic_tile"
             android:label="DeskPilot"
-            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE"
-            tools:targetApi="n">
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
             <intent-filter>
                 <action android:name="android.service.quicksettings.action.QS_TILE" />
             </intent-filter>
