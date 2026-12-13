@@ -18,6 +18,29 @@ namespace DeskPilot.Agent;
 internal sealed class RequestGate(int localPort, string[] sameOrigins, UsbLink usb, int? lanPort, ConfigStore config,
     Func<HttpContext, bool> spotifyCallback, ILogger log, bool authenticateDesktop = false)
 {
+    private enum Listener { Unknown, Desktop, Usb, Wifi }
+
+    // Register the actual bound endpoints once. Reject ambiguous configurations
+    // at startup and never fall back to desktop permissions for an unknown port.
+    private readonly Dictionary<int, Listener> listeners = Bind(localPort, usb.Port, lanPort);
+
+    private static Dictionary<int, Listener> Bind(int desktop, int tunnel, int? wireless)
+    {
+        var ports = new Dictionary<int, Listener> { { desktop, Listener.Desktop }, { tunnel, Listener.Usb } };
+        if (wireless.HasValue) ports.Add(wireless.Value, Listener.Wifi);
+        if (ports.Keys.Any(p => p is < 1 or > 65535))
+            throw new ArgumentOutOfRangeException(nameof(desktop), "Listener ports must be valid TCP ports.");
+        return ports;
+    }
+
+    private Listener Resolve(int port, bool tls) => listeners.GetValueOrDefault(port) switch
+    {
+        Listener.Desktop when !tls => Listener.Desktop,
+        Listener.Usb when tls => Listener.Usb,
+        Listener.Wifi when tls => Listener.Wifi,
+        _ => Listener.Unknown
+    };
+
     /// <summary>
     /// True when the request came from the iOS companion app, either by the explicit <c>X-DeskPilot-Platform: ios</c>
     /// header or by an Apple device identifier in <c>X-DeskPilot-Model</c> (for builds before the platform header existed).
@@ -53,17 +76,24 @@ internal sealed class RequestGate(int localPort, string[] sameOrigins, UsbLink u
     /// </summary>
     public bool PhoneAllowed(int port, bool isHttps, string method, PathString path, string origin, string? authorization)
     {
-        if (!isHttps) return false;
-        if (port == usb.Port) return usb.Authorize(method, path, origin, authorization) == UsbLink.Access.Allowed;
-        if (lanPort is { } wifi && port == wifi)
-            return Lan.AuthorizeRequest(config.Get().Lan, method, path, origin, authorization, null) == Lan.LanAccess.Phone;
-        return false;
+        return Resolve(port, isHttps) switch
+        {
+            Listener.Usb => usb.Authorize(method, path, origin, authorization) == UsbLink.Access.Allowed,
+            Listener.Wifi => Lan.AuthorizeRequest(config.Get().Lan, method, path, origin, authorization, null) == Lan.LanAccess.Phone,
+            _ => false
+        };
     }
 
     public async Task InvokeAsync(HttpContext ctx, Func<Task> next)
     {
         var origin = ctx.Request.Headers.Origin.ToString();
-        if (ctx.Connection.LocalPort == usb.Port && ctx.Request.IsHttps)
+        var listener = Resolve(ctx.Connection.LocalPort, ctx.Request.IsHttps);
+        if (listener == Listener.Unknown)
+        {
+            ctx.Response.StatusCode = StatusCodes.Status403Forbidden;
+            return;
+        }
+        if (listener == Listener.Usb)
         {
             // the phone over USB: only with its app's key, and only the paths the phone uses
             var access = usb.Authorize(ctx.Request.Method, ctx.Request.Path, origin, ctx.Request.Headers.Authorization);
@@ -73,7 +103,7 @@ internal sealed class RequestGate(int localPort, string[] sameOrigins, UsbLink u
                 return;
             }
         }
-        else if (lanPort is { } wifi && ctx.Connection.LocalPort == wifi && ctx.Request.IsHttps)
+        else if (listener == Listener.Wifi)
         {
             // The phone's key opens the panel API; the separate webhook key opens only the webhook endpoints, in a header
             // or, for senders that cannot set headers, in ?token= (URLs end up in logs, so it must not be the phone's key).
@@ -98,7 +128,7 @@ internal sealed class RequestGate(int localPort, string[] sameOrigins, UsbLink u
         else
         {
             var host = ctx.Request.Host.Host;
-            if (ctx.Connection.LocalPort != localPort || (host != "127.0.0.1" && host != "localhost" && !(authenticateDesktop && LocalDesktopAuth.IsBrowserHost(host)))
+            if (listener != Listener.Desktop || (host != "127.0.0.1" && host != "localhost" && !(authenticateDesktop && LocalDesktopAuth.IsBrowserHost(host)))
                 || (origin != "" && !sameOrigins.Contains(origin))
                 || IsBridgePath(ctx.Request.Path)
                 || (!spotifyCallback(ctx) && BrowserGuard.IsForeign(ctx.Request.Headers["Sec-Fetch-Site"], ctx.Request.Headers["Sec-Fetch-Mode"], ctx.Request.Method, ctx.Request.Path)))
@@ -115,7 +145,7 @@ internal sealed class RequestGate(int localPort, string[] sameOrigins, UsbLink u
         if (ctx.Request.Headers.TryGetValue("X-DeskPilot-Device", out var device))
         {
             var problem = PhoneRegistry.Touch(device.ToString(), ctx.Request.Headers["X-DeskPilot-Model"].ToString(),
-                ctx.Connection.LocalPort == usb.Port ? "USB" : ctx.Connection.LocalPort == localPort ? "local" : "Wi-Fi", ctx.Request.Headers["X-DeskPilot-WebView"].ToString());
+                listener == Listener.Usb ? "USB" : listener == Listener.Desktop ? "local" : "Wi-Fi", ctx.Request.Headers["X-DeskPilot-WebView"].ToString());
             if (problem is not null) log.LogWarning("A connected phone reported an outdated WebView. Check the device list in settings.");
         }
         // Only Android app versions are compared against the APK release in UpdateService.Status(): the iOS app has its

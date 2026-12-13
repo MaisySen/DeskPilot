@@ -742,6 +742,10 @@ test('OPML import preserves feed categories and rejects malformed or non-web ent
   expect(await parse(xml.replace('https:', 'file:'))).toEqual([]);
   expect(await parse(xml.slice(0, -2))).toEqual([]);
   expect(await parse('<!DOCTYPE opml>' + xml)).toEqual([]);
+  expect(await parse(xml.replace('example.org', 'user@example.org'))).toEqual([]);
+  expect(await parse('<opml>' + '<outline>'.repeat(65) + xml + '</outline>'.repeat(65) + '</opml>')).toEqual([]);
+  expect(await parse('<opml><body><outline text="News"><outline xmlurl="https://example.org/a"/></outline><outline xmlUrl="https://example.org/b"/></body></opml>'))
+    .toEqual([{ name: '', url: 'https://example.org/a', category: 'News' }, { name: '', url: 'https://example.org/b', category: '' }]);
 });
 
 test('the demo uses DeskPilot branding and its release channel is disabled', async ({ page }) => {

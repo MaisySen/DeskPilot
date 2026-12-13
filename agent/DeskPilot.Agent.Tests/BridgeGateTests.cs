@@ -52,6 +52,24 @@ public sealed class BridgeGateTests : IAsyncLifetime
         File.SetLastWriteTimeUtc(_config, new DateTime(2026, 1, 1, 0, 0, 0, DateTimeKind.Utc).AddSeconds(++_stamp));
     }
 
+    [Fact]
+    public async Task ListenerIdentityAndTransportMustMatchBeforeDispatch()
+    {
+        var tunnel = Assert.IsType<UsbLink>(_usb);
+        var gate = new RequestGate(_local, [], tunnel, _wifi, _store, _ => false, NullLogger.Instance);
+        foreach (var (port, tls) in new[] { (0, false), (0, true), (_local, true), (_usbPort, false), (_wifi, false) })
+        {
+            var ctx = new DefaultHttpContext();
+            ctx.Connection.LocalPort = port;
+            ctx.Request.IsHttps = tls;
+            ctx.Request.Host = new HostString("localhost");
+            await gate.InvokeAsync(ctx, () => throw new InvalidOperationException("Unexpected dispatch"));
+            Assert.Equal(403, ctx.Response.StatusCode);
+            Assert.False(gate.PhoneAllowed(port, tls, "GET", "/api/state", "", "Bearer " + UsbKey));
+        }
+        Assert.Throws<ArgumentException>(() => new RequestGate(_local, [], tunnel, _usbPort, _store, _ => false, NullLogger.Instance));
+    }
+
     public async Task InitializeAsync()
     {
         _cert = Lan.Certificate(_root);
