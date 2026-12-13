@@ -14244,6 +14244,19 @@
     return dict[text];
   }
 
+  const demoLabels = {
+    ar: 'جرّب العرض التوضيحي', cs: 'Vyzkoušet ukázku', de: 'Demo ausprobieren',
+    el: 'Δοκιμή επίδειξης', es: 'Probar demo', fr: 'Essayer la démo', hi: 'डेमो आज़माएँ',
+    id: 'Coba demo', it: 'Prova la demo', ja: 'デモを試す', ko: '데모 체험',
+    nl: 'Demo proberen', pl: 'Wypróbuj demo', pt: 'Experimentar demonstração',
+    'pt-BR': 'Testar demonstração', ro: 'Încearcă demonstrația', ru: 'Попробовать демо',
+    th: 'ลองใช้เดโม', tr: 'Demoyu dene', uk: 'Спробувати демо', vi: 'Thử bản demo',
+    zh: '体验演示', 'zh-Hant': '試用示範版',
+  };
+  for (const [lang, label] of Object.entries(demoLabels)) {
+    if (PANEL[lang]) PANEL[lang]['Try demo'] = label;
+  }
+
   /** Translate a panel literal by its English text (see PANEL); anything missing stays English. */
   function tp(text) {
     if (!text) return text;

@@ -38,6 +38,38 @@ class StorePolicyTest {
                 if (ready.await(250, java.util.concurrent.TimeUnit.MILLISECONDS)) break
             }
             assertTrue("Offline sample did not render", ready.count == 0L)
+            for (scope in listOf("desktop", "vscode", "github")) {
+                val visible = java.util.concurrent.CountDownLatch(1)
+                scenario.onActivity { activity ->
+                    val root = activity.findViewById<ViewGroup>(android.R.id.content).getChildAt(0) as ViewGroup
+                    (root.getChildAt(1) as WebView).evaluateJavascript("""
+                        (() => {
+                          document.getElementById('viewerOpen').click();
+                          const select = document.getElementById('viewerScope');
+                          select.value = '$scope';
+                          select.dispatchEvent(new Event('change'));
+                          document.querySelector('#viewerForm button').click();
+                        })()
+                    """.trimIndent(), null)
+                }
+                val until = android.os.SystemClock.elapsedRealtime() + 12000
+                while (android.os.SystemClock.elapsedRealtime() < until) {
+                    scenario.onActivity { activity ->
+                        val root = activity.findViewById<ViewGroup>(android.R.id.content).getChildAt(0) as ViewGroup
+                        (root.getChildAt(1) as WebView).evaluateJavascript("""
+                            (() => {
+                              const img = document.getElementById('viewerImage');
+                              const accounts = document.getElementById('viewerAccounts');
+                              return document.getElementById('viewerCode').type === 'hidden' &&
+                                ('$scope' === 'github' ? !accounts.hidden && accounts.innerText.includes('octocat')
+                                  : !img.hidden && img.complete && img.naturalWidth > 0);
+                            })()
+                        """.trimIndent()) { if (it == "true") visible.countDown() }
+                    }
+                    if (visible.await(200, java.util.concurrent.TimeUnit.MILLISECONDS)) break
+                }
+                assertTrue("Sample viewer failed: $scope", visible.count == 0L)
+            }
         }
     }
 

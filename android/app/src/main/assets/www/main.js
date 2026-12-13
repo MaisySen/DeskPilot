@@ -72,7 +72,7 @@ if (pairPhone && bridge?.openSample) {
   const sample = document.createElement('button');
   sample.type = 'button';
   sample.className = 'sample-panel';
-  sample.textContent = 'Try demo';
+  sample.textContent = tp('Try demo');
   sample.addEventListener('click', () => bridge.openSample());
   pairPhone.after(sample);
 }

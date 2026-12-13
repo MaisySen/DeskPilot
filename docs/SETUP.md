@@ -29,7 +29,10 @@ passwords, QR images or codes with anyone. All approvals are generated on your o
 
 1. **Sample panel.** With no USB cable or paired computer, open DeskPilot and tap **Try demo**.
    Swipe between pages to see sample charts and shortcuts. Tap **Exit demo**. This works offline.
-   The sample panel cannot control a computer or show a real account.
+   The sample panel cannot control a computer or show a real account. From build 61,
+   long-press a sample page, tap **Desk viewers**, select **Remote Desktop**, **VS Code**
+   or **GitHub** and tap **Open viewer**. These views use local examples without signing
+   in or entering a code. Live views still require approval on your computer.
 2. **Live panel.** Use the [Windows beta companion](https://github.com/bidurkhatri/DeskPilot/releases/tag/v0.9.32-beta.3)
    on a test PC. Its installer is unsigned. Keep security protections enabled. You can also
    [build the companion from source](DEVELOPMENT.md). Follow the shared Wi-Fi steps above.

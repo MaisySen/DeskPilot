@@ -24,7 +24,9 @@ Use HTTPS for web widgets. Some optional phone features require specific platfor
 For Android build 60 and later, start without a connected PC and tap **Try demo**.
 Swipe between pages to see sample readings, media and shortcuts. Tap **Exit demo**
 to return to pairing. The demo runs locally and cannot control a computer. It has
-no access to a user's screen, accounts or pairing keys. Use the following steps
+no access to a user's screen, accounts or pairing keys. Build 61 also provides
+[three sample viewers](SETUP.md#review-android-build-60-without-personal-data)
+from the demo overview, with no account or approval code. Use the following steps
 to review live features separately. Never submit a personal account or a reusable
 viewer code as review credentials.
 

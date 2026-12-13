@@ -605,7 +605,46 @@
     return { ok: true };
   }
 
+  // Only the static demo and the isolated sample WebView load this file.
+  // Never send a real code to the demo or forward a viewer request to a computer.
+  let sampleGrant;
+  const sampleForm = document.getElementById('viewerForm');
+  if (sampleForm && document.currentScript.dataset.panel !== undefined) {
+    const code = document.getElementById('viewerCode');
+    sampleForm.querySelector('label[for="viewerCode"]').textContent = 'Sample only · No computer connected';
+    code.type = 'hidden';
+    code.required = false;
+    document.getElementById('viewerTitle').textContent = 'Desk viewers · Demo';
+    document.getElementById('viewerImage').alt = 'Simulated screen with example data';
+  }
+
+  function sampleViewer(method, path, headers) {
+    const match = /^\/api\/viewers\/(desktop|vscode|github)\/(claim|data)$/.exec(path);
+    if (!sampleForm || !match) return json({}, 404);
+    const [, scope, action] = match;
+    const proof = headers.get('X-DeskPilot-Viewer');
+    if (action === 'claim' && method === 'POST' && !proof) {
+      sampleGrant = { scope, token: 'sample-' + now(), expires: new Date(now() + 600000).toISOString() };
+      return json(sampleGrant);
+    }
+    if (action !== 'data' || method !== 'GET' || sampleGrant?.scope !== scope ||
+        proof !== sampleGrant.token || now() >= Date.parse(sampleGrant.expires)) return json({}, 403);
+    if (scope === 'github') return json([work().github]);
+    const editor = scope === 'vscode';
+    const rows = editor
+      ? ['const panel = {', '  name: "DeskPilot",', '  source: "Sample data",', '  connected: false', '};']
+      : ['System activity', 'Processor       32%', 'Memory          8.2 GB / 16 GB', 'Network         1.8 MB/s', 'Power           Connected'];
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="960" height="480" viewBox="0 0 960 480">
+      <rect width="960" height="480" fill="#101b29"/>
+      <rect x="32" y="32" width="896" height="416" rx="16" fill="#22364d"/>
+      <text x="64" y="94" fill="#8af0df" font-family="sans-serif" font-size="28">DEMO · ${editor ? 'VS Code / panel.js' : 'Remote Desktop / DESK-PC'}</text>
+      ${rows.map((line, i) => `<text x="64" y="${162+i*52}" xml:space="preserve" fill="#ddebfa" font-family="monospace" font-size="28">${line}</text>`).join('')}
+    </svg>`;
+    return new Response(svg, { headers: { 'Content-Type': 'image/svg+xml' } });
+  }
+
   async function handle(method, path, q, body, headers) {
+    if (path.startsWith('/api/viewers/')) return sampleViewer(method, path, headers);
     if (path === '/api/controls/obs') return json(deckObsState());
     if (path.startsWith('/api/controls/obs/') && method === 'POST') {
       // ObsMonitor.DeckAct: only when a widget allows control, and only for inputs, sources and scenes OBS really has
