@@ -54,6 +54,7 @@ def build(out):
     (out / 'index.html').write_text(landing_html(), encoding='utf-8')
     (out / 'privacy').mkdir()
     shutil.copyfile(PAGES / 'privacy.html', out / 'privacy' / 'index.html')
+    shutil.copyfile(PAGES / 'clipboard-service.mp4', out / 'clipboard-service.mp4')
     for name in ('widgets.json', 'templates.json'): shutil.copy(AGENT / name, out / name)
     shutil.copy(AGENT / 'deskpilot.ico', out / 'favicon.ico')
     shutil.copytree(WWW, out / 'panel', dirs_exist_ok=True, ignore=shutil.ignore_patterns('index.html'))
