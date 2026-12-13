@@ -53,4 +53,8 @@
     <string name="bridge_access_idle">Доступ до сповіщень дозволено, але Android ще не запустив слухач. Відкрийте цей екран знову або перевірте налаштування батареї DeskPilot.</string>
     <string name="pair_scan_prompt">Відскануйте QR-код сполучення, який DeskPilot показує на комп’ютері.</string>
     <string name="pair_scan_invalid">Цей код сполучення DeskPilot недійсний.</string>
+    <string name="help_privacy">DeskPilot · Допомога та приватність</string>
+    <string name="connection_guide">Спробуйте демо без ПК. В одній мережі Wi-Fi відскануйте QR-код із налаштувань DeskPilot на ПК. Підтвердьте лише за збігу кодів. Підтримка відкриється у браузері.</string>
+    <string name="contact_support">Підтримка та відгуки</string>
+    <string name="support_fallback">Якщо немає браузера, пишіть на contact@fintex.au</string>
 </resources>

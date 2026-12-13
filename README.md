@@ -1,14 +1,26 @@
 # DeskPilot
 
-DeskPilot author · [bidurkhatri](https://github.com/bidurkhatri)
+[![DeskPilot — Your PC dashboard on Android](docs/deskpilot-social.png)](https://bidurkhatri.github.io/DeskPilot/)
 
-DeskPilot turns an Android phone into a desk panel for a Windows PC.
+[![Build](https://github.com/bidurkhatri/DeskPilot/actions/workflows/build.yml/badge.svg?branch=main)](https://github.com/bidurkhatri/DeskPilot/actions/workflows/build.yml)
+[![Website](https://github.com/bidurkhatri/DeskPilot/actions/workflows/pages.yml/badge.svg?branch=main)](https://github.com/bidurkhatri/DeskPilot/actions/workflows/pages.yml)
+[![License](https://img.shields.io/badge/license-MIT-148574)](LICENSE)
 
-The panel includes **138 widgets** and **30 templates**.
+DeskPilot by [bidurkhatri](https://github.com/bidurkhatri)
+
+Turn an Android phone into a second control surface for your Windows PC. Check temperatures during a game, pause music or open a favourite app without switching windows. Build your own layout with **138 widgets** and **30 templates**.
 
 [Download Beta 3](https://github.com/bidurkhatri/DeskPilot/releases/tag/v0.9.32-beta.3) · [Try the demo](https://bidurkhatri.github.io/DeskPilot/) · [Get support or send feedback](https://multies.si/f/ogrjshhrw5d7) · [Privacy policy](https://bidurkhatri.github.io/DeskPilot/privacy/)
 
-The Android APK is signed. The Windows beta installer is unsigned. Keep Windows security protections enabled.
+| Monitor your PC | Launch apps and control media |
+| --- | --- |
+| ![Dashboard with CPU, GPU, memory and music controls](docs/screenshots/dashboard.png) | ![Control Deck shortcuts for apps, audio and display](docs/screenshots/deck.png) |
+
+## Get started
+
+1. [Try the live demo](https://bidurkhatri.github.io/DeskPilot/) with sample data. No account or installation required.
+2. [Download Beta 3](https://github.com/bidurkhatri/DeskPilot/releases/tag/v0.9.32-beta.3) for Windows x64 and Android 7+. Check the download hashes against the release checksums. The Android APK is signed. The Windows beta installer is unsigned. Keep Windows security protections enabled.
+3. Open DeskPilot from the Windows tray and connect over shared Wi-Fi or USB. [Follow the full setup guide](docs/SETUP.md).
 
 ## Connect a phone
 

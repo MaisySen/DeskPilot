@@ -83,6 +83,7 @@ if (pairPhone && bridge?.scanPairing) {
 }
 if (bridge?.showPrivacy) {
   document.querySelectorAll('button.privacy').forEach((button) => {
+    button.textContent = tp('Help & privacy');
     button.hidden = false;
     button.addEventListener('click', (event) => {
       event.stopPropagation();

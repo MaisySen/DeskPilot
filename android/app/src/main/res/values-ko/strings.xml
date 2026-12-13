@@ -53,4 +53,8 @@
     <string name="bridge_access_idle">알림 접근은 허용되었지만 Android가 아직 리스너를 시작하지 않았습니다. 이 화면을 다시 열거나 DeskPilot의 배터리 설정을 확인하세요.</string>
     <string name="pair_scan_prompt">컴퓨터의 DeskPilot에 표시된 페어링 QR 코드를 스캔하세요.</string>
     <string name="pair_scan_invalid">유효한 DeskPilot 페어링 코드가 아닙니다.</string>
+    <string name="help_privacy">DeskPilot · 도움말 및 개인정보 보호</string>
+    <string name="connection_guide">PC 없이 데모를 사용해 보세요. 같은 Wi-Fi에서 PC의 DeskPilot 설정에 있는 QR 코드를 스캔하세요. 두 코드가 같을 때만 승인하세요. 지원 페이지는 브라우저에서 열립니다.</string>
+    <string name="contact_support">지원 및 의견</string>
+    <string name="support_fallback">브라우저가 없으면 이메일로 문의하세요 contact@fintex.au</string>
 </resources>

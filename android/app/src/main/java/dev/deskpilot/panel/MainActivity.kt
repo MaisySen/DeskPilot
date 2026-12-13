@@ -3,6 +3,7 @@ import android.annotation.SuppressLint
 import android.app.Activity
 import android.app.ActivityManager
 import android.app.AlertDialog
+import android.content.ActivityNotFoundException
 import android.content.ComponentName
 import android.content.Context
 import android.content.BroadcastReceiver
@@ -1076,8 +1077,18 @@ class MainActivity : Activity(), SensorEventListener {
             runOnUiThread {
                 if (isFinishing || isDestroyed) return@runOnUiThread
                 AlertDialog.Builder(this@MainActivity)
-                    .setTitle("DeskPilot · Privacy")
-                    .setMessage(policy)
+                    .setTitle(R.string.help_privacy)
+                    .setMessage(getString(R.string.connection_guide) + "\n\n" + policy)
+                    // Only a tap in this native dialog opens the fixed external form.
+                    // Never forward the WebView URL, pairing data or device details.
+                    .setNeutralButton(R.string.contact_support) { _, _ ->
+                        val form = Uri.parse("https://multies.si/f/ogrjshhrw5d7")
+                        try {
+                            startActivity(Intent(Intent.ACTION_VIEW, form).addCategory(Intent.CATEGORY_BROWSABLE))
+                        } catch (_: ActivityNotFoundException) {
+                            Toast.makeText(this@MainActivity, R.string.support_fallback, Toast.LENGTH_LONG).show()
+                        }
+                    }
                     .setPositiveButton(android.R.string.ok, null)
                     .setOnDismissListener { hideSystemUi() }
                     .show()

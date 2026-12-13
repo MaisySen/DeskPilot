@@ -721,6 +721,29 @@ test('only a clean pairing page offers the fixed support link without a referrer
   await expect(help).toHaveAttribute('rel', 'noreferrer');
 });
 
+test('the landing page keeps the live panel and download links usable on phones and desktops', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.getByRole('link', { name: 'Download Beta 3' })).toHaveAttribute('href', 'https://github.com/bidurkhatri/DeskPilot/releases/tag/v0.9.32-beta.3');
+  await expect(page.locator('nav a', { hasText: 'Support' })).toHaveAttribute('href', 'https://multies.si/f/ogrjshhrw5d7');
+  for (const width of [360, 1280]) {
+    await page.setViewportSize({ width, height: 800 });
+    await expect(page.locator('#panel')).toBeVisible();
+    await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+  }
+  await page.getByRole('link', { name: /Try the live demo/ }).click();
+  await expect(page.locator('#demo')).toBeInViewport();
+});
+
+test('OPML import preserves feed categories and rejects malformed or non-web entries', async ({ page }) => {
+  await page.goto('/settings/#general');
+  const parse = text => page.evaluate(input => parseFeedsInput(input), text);
+  const xml = '<opml><body><outline text="News"><outline title="A &amp; B" xmlUrl="https://example.org/rss"/></outline></body></opml>';
+  expect(await parse(xml)).toEqual([{ name: 'A & B', category: 'News', url: 'https://example.org/rss' }]);
+  expect(await parse(xml.replace('https:', 'file:'))).toEqual([]);
+  expect(await parse(xml.slice(0, -2))).toEqual([]);
+  expect(await parse('<!DOCTYPE opml>' + xml)).toEqual([]);
+});
+
 test('the demo uses DeskPilot branding and its release channel is disabled', async ({ page }) => {
   await page.goto('/');
   await expect(page.getByRole('heading', { name: 'DeskPilot', exact: true })).toBeVisible();

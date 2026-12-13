@@ -53,4 +53,8 @@
     <string name="bridge_access_idle">Akses notifikasi diizinkan, tetapi Android belum memulai pendengarnya. Buka layar ini lagi, atau periksa pengaturan baterai DeskPilot.</string>
     <string name="pair_scan_prompt">Pindai kode QR pemasangan yang ditampilkan DeskPilot di komputer.</string>
     <string name="pair_scan_invalid">Kode pemasangan DeskPilot ini tidak valid.</string>
+    <string name="help_privacy">DeskPilot · Bantuan dan privasi</string>
+    <string name="connection_guide">Coba demo tanpa PC. Di Wi-Fi yang sama, pindai kode QR dari pengaturan DeskPilot di PC. Konfirmasi hanya jika kedua kode cocok. Dukungan terbuka di browser.</string>
+    <string name="contact_support">Dukungan dan masukan</string>
+    <string name="support_fallback">Tanpa browser, kirim email ke contact@fintex.au</string>
 </resources>

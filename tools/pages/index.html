@@ -3,7 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>DeskPilot — live demo</title>
+<title>DeskPilot — Your PC dashboard on Android</title>
+<link rel="canonical" href="https://bidurkhatri.github.io/DeskPilot/">
+<meta property="og:title" content="DeskPilot — Your PC dashboard on Android">
+<meta property="og:description" content="Try a live PC dashboard, design a layout and connect your Android phone over USB or paired Wi-Fi.">
+<meta property="og:image" content="https://bidurkhatri.github.io/DeskPilot/deskpilot-social.png">
+<meta property="og:image:alt" content="DeskPilot dashboard running on a landscape Android phone">
+<meta property="og:url" content="https://bidurkhatri.github.io/DeskPilot/">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="description" content="Turn an old Android phone into a desk panel for your computer. Try the panel and the layout editor in your browser.">
 <link rel="icon" href="favicon.ico">
 <style>
@@ -44,7 +51,22 @@ header h1 { font-size: 22px; font-weight: 700; }
 .card h3 { font-size: 15px; margin-bottom: 4px; }
 .card p { color: var(--muted); font-size: 14px; }
 footer { margin-top: 40px; text-align: center; color: var(--muted); font-size: 13px; }
-@media (max-width: 600px) { .lead { font-size: 15px; } }
+nav { margin-left:auto; display:flex; flex-wrap:wrap; gap:18px; }
+nav a, .actions a { font-weight:600; text-decoration:none; }
+nav a:hover, .actions a:hover { text-decoration:underline; }
+a:focus-visible, button:focus-visible { outline:3px solid #9bf4e6; outline-offset:4px; }
+.hero { padding:clamp(28px,5vw,60px) 0 34px; text-align:center; }
+.hero h2 { font-size:clamp(36px,6.6vw,76px); letter-spacing:-.055em; line-height:1.06; text-wrap:balance; }
+.hero h2 span { color:#83ecdc; }
+.hero .lead { margin:18px auto 22px; color:#bcc8d4; max-width:580px; text-wrap:balance; }
+.actions { display:flex; justify-content:center; flex-wrap:wrap; gap:12px; }
+.actions a { padding:11px 20px; border:1px solid #495565; border-radius:12px; color:var(--text); }
+.actions .download { background:#83ecdc; color:#062b26; border-color:transparent; }
+.hero small { display:block; margin-top:14px; color:#b0bac8; }
+#demo { text-align:center; margin-bottom:12px; font-size:15px; color:#bbcad9; }
+.grid { grid-template-columns:repeat(auto-fit,minmax(min(290px,100%),1fr)); }
+.card p, .hint, footer { color:#aebaca; }
+@media (max-width: 600px) { .lead { font-size:15px; } header { flex-wrap:wrap; } nav { gap:12px; font-size:14px; } .wrap { padding-top:18px; } }
 </style>
 </head>
 <body>
@@ -52,10 +74,19 @@ footer { margin-top: 40px; text-align: center; color: var(--muted); font-size: 1
   <header>
     <img src="favicon.ico" alt="">
     <h1>DeskPilot</h1>
+    <nav aria-label="Main"><a href="https://github.com/bidurkhatri/DeskPilot/blob/main/docs/SETUP.md">Setup</a><a href="https://multies.si/f/ogrjshhrw5d7">Support</a><a href="https://github.com/bidurkhatri/DeskPilot">GitHub</a></nav>
   </header>
-  <p class="lead">Turn an old Android phone into a <b>desk panel for your computer</b>. DeskPilot includes {{widgets}} widgets, a visual layout editor,
-    AI coding sessions and quotas, music, a Control Deck, webhooks and rules. This is the real panel of DeskPilot {{version}} running in your browser
-    with made-up data — swipe it, tap it.</p>
+  <main>
+  <section class="hero">
+    <h2>Your PC dashboard<br><span>on Android.</span></h2>
+    <p class="lead">Put a spare phone to work beside your keyboard. Track PC temperatures, skip a song or launch an app with a tap.</p>
+    <div class="actions">
+      <a class="download" href="https://github.com/bidurkhatri/DeskPilot/releases/tag/v0.9.32-beta.3">Download Beta 3</a>
+      <a href="#demo">Try the live demo ↓</a>
+    </div>
+    <small>Windows x64 · Android 7+ · Signed APK · Unsigned Windows beta installer</small>
+  </section>
+  <h2 id="demo">Live demo · Swipe between sample pages</h2>
 
   <div class="stage"><div class="phone"><div class="screen"><iframe id="panel" src="panel/" title="DeskPilot panel"></iframe></div></div></div>
 
@@ -70,6 +101,7 @@ footer { margin-top: 40px; text-align: center; color: var(--muted); font-size: 1
   <p class="hint">Changes you make in the layout editor show up here right away. Everything stays in your browser.</p>
 
   <div class="grid">
+    <div class="card"><h3>Connect your phone</h3><p>Install both apps from the same release. On shared Wi-Fi, scan the desktop QR code and confirm the matching code on both devices. <a href="https://github.com/bidurkhatri/DeskPilot/blob/main/docs/SETUP.md">Read the setup guide</a>.</p></div>
     <div class="card"><h3>{{widgets}} widgets, {{templates}} templates</h3><p>Smart Stack, clocks, weather, calendars, media, gauges, charts, processes, Docker / Podman, OBS, Home Assistant, timers, checklists, markets… on a 12 × 6 grid, as many pages as you like. Every template is a page in this demo.</p></div>
     <div class="card"><h3>AI coding at a glance</h3><p>Claude, Codex and Antigravity quotas with a burn-rate forecast, Claude Code, Codex and OpenCode sessions, GitHub reviews, and Allow / Deny for permission prompts from Claude Code and OpenCode right on the phone.</p></div>
     <div class="card"><h3>Control Deck</h3><p>App and device volume, microphone, media, OBS, tasks, dev servers and display brightness as touch controls. The phone sends IDs only; commands stay on the computer. The native audio and display controls are Windows-only.</p></div>
@@ -77,6 +109,7 @@ footer { margin-top: 40px; text-align: center; color: var(--muted); font-size: 1
     <div class="card"><h3>USB or shared Wi-Fi</h3><p>Connect over USB or pair directly over shared Wi-Fi. DeskPilot uses a pinned certificate and a key for the wireless connection.</p></div>
   </div>
 
+  </main>
   <footer>DeskPilot {{version}} by bidurkhatri · MIT licensed · <a href="https://github.com/bidurkhatri/DeskPilot">Source code</a> · <a href="https://github.com/bidurkhatri/DeskPilot/releases">Downloads</a> · <a href="privacy/">Privacy</a> · <a href="https://multies.si/f/ogrjshhrw5d7">Support and feedback</a></footer>
 </div>
 

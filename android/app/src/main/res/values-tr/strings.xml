@@ -53,4 +53,8 @@
     <string name="bridge_access_idle">Bildirim erişimine izin verildi, ancak Android dinleyiciyi henüz başlatmadı. Bu ekranı tekrar açın veya DeskPilot\'ın pil ayarını kontrol edin.</string>
     <string name="pair_scan_prompt">Bilgisayarda DeskPilot uygulamasının gösterdiği eşleştirme QR kodunu tarayın.</string>
     <string name="pair_scan_invalid">Bu DeskPilot eşleştirme kodu geçersiz.</string>
+    <string name="help_privacy">DeskPilot · Yardım ve gizlilik</string>
+    <string name="connection_guide">Demoyu bilgisayarsız deneyin. Aynı Wi-Fi ağında bilgisayardaki DeskPilot ayarlarından QR kodunu tarayın. Yalnızca kodlar eşleşirse onaylayın. Destek tarayıcıda açılır.</string>
+    <string name="contact_support">Destek ve geri bildirim</string>
+    <string name="support_fallback">Tarayıcı yoksa e-posta gönderin contact@fintex.au</string>
 </resources>

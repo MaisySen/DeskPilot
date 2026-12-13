@@ -53,4 +53,8 @@
     <string name="bridge_access_idle">Dostęp do powiadomień jest dozwolony, ale Android nie uruchomił jeszcze nasłuchu. Otwórz ten ekran ponownie lub sprawdź ustawienie baterii DeskPilot.</string>
     <string name="pair_scan_prompt">Zeskanuj kod QR parowania wyświetlony przez DeskPilot na komputerze.</string>
     <string name="pair_scan_invalid">Ten kod parowania DeskPilot jest nieprawidłowy.</string>
+    <string name="help_privacy">DeskPilot · Pomoc i prywatność</string>
+    <string name="connection_guide">Wypróbuj demo bez komputera. W tej samej sieci Wi-Fi zeskanuj kod QR z ustawień DeskPilot na komputerze. Potwierdź tylko zgodne kody. Pomoc otworzy się w przeglądarce.</string>
+    <string name="contact_support">Wsparcie i opinie</string>
+    <string name="support_fallback">Bez przeglądarki napisz na contact@fintex.au</string>
 </resources>

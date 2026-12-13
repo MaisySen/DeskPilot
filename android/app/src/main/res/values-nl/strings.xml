@@ -53,4 +53,8 @@
     <string name="bridge_access_idle">Toegang tot meldingen is toegestaan, maar Android heeft de listener nog niet gestart. Open dit scherm opnieuw of controleer de batterij-instelling van DeskPilot.</string>
     <string name="pair_scan_prompt">Scan de QR-koppelcode die DeskPilot op de computer toont.</string>
     <string name="pair_scan_invalid">Deze DeskPilot-koppelcode is ongeldig.</string>
+    <string name="help_privacy">DeskPilot · Hulp en privacy</string>
+    <string name="connection_guide">Probeer de demo zonder pc. Scan op hetzelfde wifi-netwerk de QR-code uit de DeskPilot-instellingen op de pc. Bevestig alleen als de codes overeenkomen. Hulp opent in de browser.</string>
+    <string name="contact_support">Hulp en feedback</string>
+    <string name="support_fallback">Geen browser? Mail naar contact@fintex.au</string>
 </resources>

@@ -53,4 +53,8 @@
     <string name="bridge_access_idle">已允许通知访问，但 Android 尚未启动监听服务。请再次打开此屏幕，或检查 DeskPilot 的电池设置。</string>
     <string name="pair_scan_prompt">扫描电脑上 DeskPilot 显示的配对二维码。</string>
     <string name="pair_scan_invalid">这不是有效的 DeskPilot 配对码。</string>
+    <string name="help_privacy">DeskPilot · 帮助和隐私</string>
+    <string name="connection_guide">无需电脑即可试用演示。在同一 Wi-Fi 下，扫描电脑上 DeskPilot 设置中的二维码。仅在两端验证码一致时确认。支持页面将在浏览器中打开。</string>
+    <string name="contact_support">支持与反馈</string>
+    <string name="support_fallback">没有浏览器时请发邮件至 contact@fintex.au</string>
 </resources>

@@ -59,4 +59,8 @@
     <string name="bridge_confirm_more">More text follows that is not shown (characters: %1$s, lines: %2$s).</string>
     <string name="bridge_pair_again">The Mac no longer knows this phone: connect it by USB once, or pair again.</string>
     <string name="bridge_send_unknown">No answer from the Mac: the text may have arrived. Check on the Mac before sending it again.</string>
+    <string name="help_privacy">DeskPilot · Help and privacy</string>
+    <string name="connection_guide">Try demo to explore sample pages without a computer.\n\nTo connect, start DeskPilot on your PC. Join the same Wi-Fi network on both devices. Enable Wi-Fi in desktop settings, restart the agent and choose Pair a phone over Wi-Fi. Tap Pair over Wi-Fi on Android and scan the QR code. Confirm only if both codes match. USB debugging can stay off.\n\nFor USB, use a data cable, enable USB debugging and authorise only your trusted PC.\n\nSupport opens in your browser. Keep codes, screenshots and logs private.</string>
+    <string name="contact_support">Support and feedback</string>
+    <string name="support_fallback">No browser available. Email contact@fintex.au for help.</string>
 </resources>

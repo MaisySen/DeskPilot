@@ -87,7 +87,7 @@ android {
         applicationId = "dev.deskpilot.panel"
         minSdk = 24 // Android 7.0; see CONTRIBUTING.md before changing it
         targetSdk = 36
-        versionCode = 61
+        versionCode = 62
         versionName = "0.9.32"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }

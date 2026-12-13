@@ -53,4 +53,8 @@
     <string name="bridge_access_idle">Доступ к уведомлениям разрешён, но Android ещё не запустил слушатель. Откройте этот экран снова или проверьте настройки батареи DeskPilot.</string>
     <string name="pair_scan_prompt">Отсканируйте QR-код сопряжения, который DeskPilot показывает на компьютере.</string>
     <string name="pair_scan_invalid">Недействительный код сопряжения DeskPilot.</string>
+    <string name="help_privacy">DeskPilot · Помощь и конфиденциальность</string>
+    <string name="connection_guide">Попробуйте демо без ПК. В одной сети Wi-Fi отсканируйте QR-код из настроек DeskPilot на ПК. Подтверждайте только при совпадении кодов. Поддержка откроется в браузере.</string>
+    <string name="contact_support">Поддержка и отзывы</string>
+    <string name="support_fallback">Если нет браузера, напишите на contact@fintex.au</string>
 </resources>

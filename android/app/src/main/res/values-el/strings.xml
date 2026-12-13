@@ -55,4 +55,8 @@
     <string name="bridge_access_idle">Η πρόσβαση στις ειδοποιήσεις επιτρέπεται, αλλά το Android δεν έχει ξεκινήσει ακόμη τον ακροατή. Άνοιξε ξανά αυτή την οθόνη ή έλεγξε τη ρύθμιση μπαταρίας του DeskPilot.</string>
     <string name="pair_scan_prompt">Σαρώστε τον κωδικό QR σύζευξης που εμφανίζει το DeskPilot στον υπολογιστή.</string>
     <string name="pair_scan_invalid">Ο κωδικός σύζευξης του DeskPilot δεν είναι έγκυρος.</string>
+    <string name="help_privacy">DeskPilot · Βοήθεια και απόρρητο</string>
+    <string name="connection_guide">Η επίδειξη λειτουργεί χωρίς υπολογιστή. Στο ίδιο Wi-Fi σαρώστε τον κωδικό QR από τις ρυθμίσεις του DeskPilot στον υπολογιστή. Επιβεβαιώστε μόνο αν οι κωδικοί ταιριάζουν. Η υποστήριξη ανοίγει στο πρόγραμμα περιήγησης.</string>
+    <string name="contact_support">Υποστήριξη και σχόλια</string>
+    <string name="support_fallback">Χωρίς πρόγραμμα περιήγησης, γράψτε στο contact@fintex.au</string>
 </resources>

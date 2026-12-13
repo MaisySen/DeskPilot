@@ -51,6 +51,7 @@ def build(out):
     (out / 'panel').mkdir(parents=True)
     (out / 'settings').mkdir()
     shutil.copy(PAGES / 'demo.js', out / 'demo.js')
+    shutil.copyfile(ROOT / 'docs' / 'deskpilot-social.png', out / 'deskpilot-social.png')
     (out / 'index.html').write_text(landing_html(), encoding='utf-8')
     (out / 'privacy').mkdir()
     shutil.copyfile(PAGES / 'privacy.html', out / 'privacy' / 'index.html')

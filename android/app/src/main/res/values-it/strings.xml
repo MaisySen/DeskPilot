@@ -53,4 +53,8 @@
     <string name="bridge_access_idle">L\'accesso alle notifiche è consentito, ma Android non ha ancora avviato l\'ascoltatore. Riapri questa schermata o controlla l\'impostazione della batteria di DeskPilot.</string>
     <string name="pair_scan_prompt">Scansiona il codice QR di abbinamento mostrato da DeskPilot sul computer.</string>
     <string name="pair_scan_invalid">Il codice di abbinamento DeskPilot non è valido.</string>
+    <string name="help_privacy">DeskPilot · Aiuto e privacy</string>
+    <string name="connection_guide">Prova la demo senza PC. Sulla stessa rete Wi-Fi, scansiona il QR dalle impostazioni di DeskPilot sul PC. Conferma solo se i codici coincidono. L’assistenza si apre nel browser.</string>
+    <string name="contact_support">Assistenza e feedback</string>
+    <string name="support_fallback">Senza browser, scrivi a contact@fintex.au</string>
 </resources>

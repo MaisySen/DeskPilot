@@ -116,7 +116,7 @@ internal sealed class RequestGate(int localPort, string[] sameOrigins, UsbLink u
         {
             var problem = PhoneRegistry.Touch(device.ToString(), ctx.Request.Headers["X-DeskPilot-Model"].ToString(),
                 ctx.Connection.LocalPort == usb.Port ? "USB" : ctx.Connection.LocalPort == localPort ? "local" : "Wi-Fi", ctx.Request.Headers["X-DeskPilot-WebView"].ToString());
-            if (problem is not null) log.LogWarning("WebView: {Problem}", problem);
+            if (problem is not null) log.LogWarning("A connected phone reported an outdated WebView. Check the device list in settings.");
         }
         // Only Android app versions are compared against the APK release in UpdateService.Status(): the iOS app has its
         // own version (e.g. 0.1.0), and storing it here would show false update prompts and reinstall the Android APK (#604).

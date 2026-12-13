@@ -63,6 +63,7 @@ test('privacy opens via the authenticated panel bridge before and after pairing'
     window.Android = { showPrivacy: key => window.__privacyCalls.push(key) };
   });
   await openPanel(page, { app: false });
+  await expect(page.locator('#overview .privacy')).toHaveText('Help & privacy');
   await page.locator('#overview .privacy').click();
   await page.evaluate(() => {
     document.querySelector('#overview').style.display = 'none';

@@ -53,4 +53,8 @@
     <string name="bridge_access_idle">已允許通知存取權，但 Android 尚未啟動監聽服務。請再次開啟此畫面，或檢查 DeskPilot 的電池設定。</string>
     <string name="pair_scan_prompt">掃描電腦上 DeskPilot 顯示的配對 QR 碼。</string>
     <string name="pair_scan_invalid">這不是有效的 DeskPilot 配對碼。</string>
+    <string name="help_privacy">DeskPilot · 說明與隱私權</string>
+    <string name="connection_guide">無需電腦即可試用示範。連上相同的 Wi-Fi，掃描電腦上 DeskPilot 設定中的 QR 碼。僅在兩端驗證碼相符時確認。支援頁面將在瀏覽器中開啟。</string>
+    <string name="contact_support">支援與意見回饋</string>
+    <string name="support_fallback">沒有瀏覽器時請寄信至 contact@fintex.au</string>
 </resources>

@@ -53,4 +53,8 @@
     <string name="bridge_access_idle">Přístup k oznámením je povolen, ale Android ještě nespustil naslouchání. Otevřete tuto obrazovku znovu nebo zkontrolujte nastavení baterie DeskPilotu.</string>
     <string name="pair_scan_prompt">Naskenujte párovací kód QR zobrazený v DeskPilotu v počítači.</string>
     <string name="pair_scan_invalid">Tento párovací kód DeskPilotu není platný.</string>
+    <string name="help_privacy">DeskPilot · Nápověda a soukromí</string>
+    <string name="connection_guide">Demo funguje bez počítače. Na stejné Wi-Fi naskenujte QR kód z nastavení DeskPilot na PC. Potvrďte pouze shodné kódy. Podpora se otevře v prohlížeči.</string>
+    <string name="contact_support">Podpora a zpětná vazba</string>
+    <string name="support_fallback">Bez prohlížeče napište na contact@fintex.au</string>
 </resources>

@@ -14253,7 +14253,33 @@
     th: 'ลองใช้เดโม', tr: 'Demoyu dene', uk: 'Спробувати демо', vi: 'Thử bản demo',
     zh: '体验演示', 'zh-Hant': '試用示範版',
   };
+  const helpLabels = {
+    'ar': 'المساعدة والخصوصية',
+    'cs': 'Nápověda a soukromí',
+    'de': 'Hilfe und Datenschutz',
+    'el': 'Βοήθεια και απόρρητο',
+    'es': 'Ayuda y privacidad',
+    'fr': 'Aide et confidentialité',
+    'hi': 'सहायता और गोपनीयता',
+    'id': 'Bantuan dan privasi',
+    'it': 'Aiuto e privacy',
+    'ja': 'ヘルプとプライバシー',
+    'ko': '도움말 및 개인정보 보호',
+    'nl': 'Hulp en privacy',
+    'pl': 'Pomoc i prywatność',
+    'pt': 'Ajuda e privacidade',
+    'pt-BR': 'Ajuda e privacidade',
+    'ro': 'Ajutor și confidențialitate',
+    'ru': 'Помощь и конфиденциальность',
+    'th': 'ความช่วยเหลือและความเป็นส่วนตัว',
+    'tr': 'Yardım ve gizlilik',
+    'uk': 'Допомога та приватність',
+    'vi': 'Trợ giúp và quyền riêng tư',
+    'zh': '帮助和隐私',
+    'zh-Hant': '說明與隱私權',
+  };
   for (const [lang, label] of Object.entries(demoLabels)) {
+    if (PANEL[lang]) PANEL[lang]['Help & privacy'] = helpLabels[lang];
     if (PANEL[lang]) PANEL[lang]['Try demo'] = label;
   }
 

@@ -2819,11 +2819,18 @@ function parseFeedsInput(text, defaultCategory = '') {
   const list = [];
   if (text.includes('<opml') || text.includes('<outline')) {
     try {
-      const doc = new DOMParser().parseFromString(text, 'text/xml');
+      // Only extract feed metadata from inert XML. Never import nodes into the page.
+      if (/<!DOCTYPE|<!ENTITY|<\?xml-stylesheet/i.test(text)) return [];
+      const doc = new DOMParser().parseFromString(text, 'application/xml');
+      if (doc.querySelector('parsererror')) return [];
       const outlines = doc.querySelectorAll('outline[xmlUrl], outline[xmlurl]');
       outlines.forEach((o) => {
         const url = (o.getAttribute('xmlUrl') || o.getAttribute('xmlurl') || '').trim();
-        if (!url) return;
+        if (!/^https?:\/\//i.test(url)) return;
+        try {
+          const parsed = new URL(url);
+          if (parsed.username || parsed.password) return;
+        } catch { return; }
         const name = (o.getAttribute('title') || o.getAttribute('text') || '').trim();
         let cat = '';
         let p = o.parentElement;
@@ -2834,8 +2841,8 @@ function parseFeedsInput(text, defaultCategory = '') {
         }
         list.push({ name, url, category: cat || defaultCategory || '' });
       });
-      if (list.length > 0) return list;
-    } catch (_) {}
+      return list;
+    } catch (_) { return []; }
   }
   const lines = text.split(/\r?\n/).map((l) => l.trim()).filter((l) => l && !l.startsWith('#'));
   for (const line of lines) {

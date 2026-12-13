@@ -53,4 +53,8 @@
     <string name="bridge_access_idle">L\'accès aux notifications est autorisé, mais Android n\'a pas encore démarré l\'écouteur. Rouvrez cet écran ou vérifiez le réglage de batterie de DeskPilot.</string>
     <string name="pair_scan_prompt">Scannez le code QR de jumelage affiché par DeskPilot sur votre ordinateur.</string>
     <string name="pair_scan_invalid">Ce code de jumelage DeskPilot est invalide.</string>
+    <string name="help_privacy">DeskPilot · Aide et confidentialité</string>
+    <string name="connection_guide">Essayez la démo sans PC. Sur le même réseau Wi-Fi, scannez le QR code des paramètres de DeskPilot sur le PC. Confirmez uniquement si les codes correspondent. L’assistance s’ouvre dans le navigateur.</string>
+    <string name="contact_support">Assistance et avis</string>
+    <string name="support_fallback">Sans navigateur, écrivez à contact@fintex.au</string>
 </resources>

@@ -55,4 +55,8 @@
     <string name="bridge_access_idle">Đã cho phép truy cập thông báo, nhưng Android chưa khởi động bộ lắng nghe. Hãy mở lại màn hình này hoặc kiểm tra cài đặt pin của DeskPilot.</string>
     <string name="pair_scan_prompt">Quét mã QR ghép nối hiển thị trong DeskPilot trên máy tính.</string>
     <string name="pair_scan_invalid">Mã ghép nối DeskPilot này không hợp lệ.</string>
+    <string name="help_privacy">DeskPilot · Trợ giúp và quyền riêng tư</string>
+    <string name="connection_guide">Thử bản demo không cần máy tính. Trên cùng mạng Wi-Fi, quét mã QR trong cài đặt DeskPilot trên máy tính. Chỉ xác nhận nếu hai mã khớp nhau. Trang hỗ trợ mở trong trình duyệt.</string>
+    <string name="contact_support">Hỗ trợ và góp ý</string>
+    <string name="support_fallback">Nếu không có trình duyệt, gửi email đến contact@fintex.au</string>
 </resources>

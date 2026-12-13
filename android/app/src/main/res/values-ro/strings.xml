@@ -53,4 +53,8 @@
     <string name="bridge_send_unknown">Niciun răspuns de la Mac: textul poate să fi ajuns. Verifică pe Mac înainte de a-l trimite din nou.</string>
     <string name="pair_scan_prompt">Scanează codul QR de asociere afișat de DeskPilot pe computer.</string>
     <string name="pair_scan_invalid">Acest cod de asociere DeskPilot nu este valid.</string>
+    <string name="help_privacy">DeskPilot · Ajutor și confidențialitate</string>
+    <string name="connection_guide">Încearcă demonstrația fără PC. În aceeași rețea Wi-Fi, scanează codul QR din setările DeskPilot de pe PC. Confirmă numai dacă se potrivesc codurile. Asistența se deschide în browser.</string>
+    <string name="contact_support">Asistență și sugestii</string>
+    <string name="support_fallback">Fără browser, scrie la contact@fintex.au</string>
 </resources>

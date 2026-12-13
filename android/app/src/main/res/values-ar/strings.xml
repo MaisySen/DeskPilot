@@ -53,4 +53,8 @@
     <string name="bridge_access_idle">الوصول إلى الإشعارات مسموح، لكن Android لم يبدأ المستمع بعد. افتح هذه الشاشة مرة أخرى أو تحقق من إعداد بطارية DeskPilot.</string>
     <string name="pair_scan_prompt">امسح رمز الاقتران المعروض في DeskPilot على الكمبيوتر.</string>
     <string name="pair_scan_invalid">رمز اقتران DeskPilot غير صالح.</string>
+    <string name="help_privacy">DeskPilot · المساعدة والخصوصية</string>
+    <string name="connection_guide">جرّب العرض دون كمبيوتر. للاتصال، استخدم شبكة Wi-Fi نفسها وامسح رمز QR من إعدادات DeskPilot على الكمبيوتر. أكّد فقط إذا تطابق الرمزان. يفتح الدعم في المتصفح.</string>
+    <string name="contact_support">الدعم والملاحظات</string>
+    <string name="support_fallback">لا يوجد متصفح. راسلنا عبر contact@fintex.au</string>
 </resources>
