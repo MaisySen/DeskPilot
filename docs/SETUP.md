@@ -1,5 +1,7 @@
 # Install and connect DeskPilot
 
+[Get setup help](https://multies.si/f/ogrjshhrw5d7) if a step fails. Choose **Setup or connection help** and describe where you got stuck. Keep pairing codes and QR images private.
+
 Build 59 requires Android 7.0 or later. For Android 5 or 6, use the [archived Beta 2 downloads](https://github.com/bidurkhatri/DeskPilot/releases/tag/v0.9.32-beta.2).
 
 Download the Windows installer and Android APK from the same DeskPilot preview or release. For a private preview, use the files provided by the preview owner. Verify the files against the accompanying SHA-256 checksums before installing.

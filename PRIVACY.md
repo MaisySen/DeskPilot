@@ -291,4 +291,4 @@ Third-party services have their own privacy policies; DeskPilot does not control
 
 ## Contact
 
-Use the DeskPilot repository for general questions. For sensitive issues see [SECURITY.md](SECURITY.md).
+Use the [DeskPilot enquiry form](https://multies.si/f/ogrjshhrw5d7) and choose **Privacy or data request**. Multies stores your answers and any reply address you provide for the DeskPilot team. Leave out personal records, logs and pairing codes. For vulnerabilities, follow [SECURITY.md](SECURITY.md).

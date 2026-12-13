@@ -1,5 +1,8 @@
 blank_issues_enabled: true
 contact_links:
+  - name: DeskPilot support and enquiries
+    url: https://multies.si/f/ogrjshhrw5d7
+    about: Get setup help, ask a question or send feedback without opening a public issue.
   - name: Security issue
     url: https://github.com/bidurkhatri/DeskPilot/blob/main/SECURITY.md
     about: Please report vulnerabilities privately (see SECURITY.md).
