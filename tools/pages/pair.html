@@ -33,12 +33,19 @@ p { color: var(--muted); margin: 0; }
       <li>In DeskPilot on Android, tap <b>Pair over Wi-Fi</b>, scan the QR code, and confirm the matching code.</li>
     </ol>
     <p>If the code expired, create a new one in desktop settings.</p>
-    <p><a href="https://multies.si/f/ogrjshhrw5d7" rel="noreferrer">Get pairing help</a>. Keep your QR image and pairing code private.</p>
+    <p>Keep your QR image and pairing code private.</p>
+    <template id="help"><a href="https://multies.si/f/ogrjshhrw5d7" rel="noreferrer">Get pairing help</a></template>
   </section>
 </main>
 <script>
 // An old pairing URL may still contain a one-time code. Clear it without reading or forwarding it.
-if (location.hash || location.search) history.replaceState(null, '', location.pathname);
+const help = document.getElementById('help');
+if (location.hash || location.search) {
+  history.replaceState(null, '', location.pathname);
+  help.remove();
+} else {
+  help.replaceWith(help.content);
+}
 </script>
 </body>
 </html>

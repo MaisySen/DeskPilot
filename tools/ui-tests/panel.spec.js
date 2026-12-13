@@ -708,6 +708,19 @@ test('the old pairing page clears the incoming code and points to native pairing
   await expect(page.getByRole('link')).toHaveCount(0);
 });
 
+test('only a clean pairing page offers the fixed support link without a referrer', async ({ page, baseURL }) => {
+  for (const suffix of ['?c=sample', '#c=sample']) {
+    await page.goto('about:blank');
+    await page.goto('/pair/' + suffix);
+    await expect(page).toHaveURL(new URL('/pair/', baseURL).href);
+    await expect(page.locator('a')).toHaveCount(0);
+  }
+  await page.reload();
+  const help = page.getByRole('link', { name: 'Get pairing help' });
+  await expect(help).toHaveAttribute('href', 'https://multies.si/f/ogrjshhrw5d7');
+  await expect(help).toHaveAttribute('rel', 'noreferrer');
+});
+
 test('the demo uses DeskPilot branding and its release channel is disabled', async ({ page }) => {
   await page.goto('/');
   await expect(page.getByRole('heading', { name: 'DeskPilot', exact: true })).toBeVisible();
