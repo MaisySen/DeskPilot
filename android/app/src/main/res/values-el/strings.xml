@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="sample_close">Έξοδος από την επίδειξη · Μόνο δείγματα</string>
     <!-- Greek strings for the native Android shell (the WebView panel has its own dictionary). -->
     <string name="pair_title">Σύζευξη με υπολογιστή;</string>
     <string name="pair_message">\"%1$s\" στη διεύθυνση %2$s (θύρα %3$d).\n\nΕλέγξτε ότι το παράθυρο σύζευξης του υπολογιστή εμφανίζει τον κωδικό %4$s.\n\nΣυνεχίστε μόνο αν εσείς ξεκινήσατε τη σύζευξη σε αυτόν τον υπολογιστή.</string>

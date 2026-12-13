@@ -12,6 +12,8 @@ The Android APK is signed. The Windows beta installer is unsigned. Keep Windows 
 
 ## Connect a phone
 
+In Android build 60 and later, tap **Try demo** on the disconnected screen to explore the panel with sample data. Swipe between pages and tap **Exit demo** to return to pairing. Demo controls do not affect your computer.
+
 Build 59 and later require Android 7.0 or newer. [Beta 2](https://github.com/bidurkhatri/DeskPilot/releases/tag/v0.9.32-beta.2) remains available for Android 5 and 6.
 
 Install the DeskPilot Windows installer and Android APK from the same DeskPilot preview or release. See [installation and connection steps](docs/SETUP.md). The Windows agent opens settings from its tray menu. Install the APK manually until DeskPilot has a verified update channel.

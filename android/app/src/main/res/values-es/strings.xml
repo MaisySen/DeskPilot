@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="sample_close">Salir de la demo · Solo datos de ejemplo</string>
     <string name="pair_title">¿Se empareja con un ordenador?</string>
     <string name="pair_message">«%1$s» en %2$s (puerto %3$d).\n\nComprueba que la ventana de vinculación del ordenador muestra el código %4$s.\n\nContinúa solo si iniciaste la vinculación en ese ordenador.</string>
     <string name="pair_positive">Par</string>

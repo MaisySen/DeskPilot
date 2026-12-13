@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="sample_close">إنهاء العرض التجريبي · بيانات تجريبية فقط</string>
     <string name="pair_title">هل تريد الاقتران بكمبيوتر؟</string>
     <string name="pair_message">«⁨%1$s⁩» على العنوان ⁦%2$s⁩ (المنفذ ⁦%3$d⁩).\n\nتحقّق من أن نافذة الاقتران على الكمبيوتر تعرض الرمز ⁦%4$s⁩.\n\nتابع فقط إذا بدأت الاقتران على ذلك الكمبيوتر.</string>
     <string name="pair_positive">اقتران</string>

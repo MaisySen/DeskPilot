@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="sample_close">Вийти з демо · Лише зразки даних</string>
     <string name="pair_title">Створити пару з комп’ютером?</string>
     <string name="pair_message">«%1$s» за адресою %2$s (порт %3$d).\n\nПереконайтеся, що у вікні створення пари на комп’ютері відображається код %4$s.\n\nПродовжуйте, лише якщо ви почали створення пари на цьому комп’ютері.</string>
     <string name="pair_positive">Створити пару</string>

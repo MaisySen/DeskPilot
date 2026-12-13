@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="sample_close">Выйти из демо · Только примеры данных</string>
     <string name="pair_title">Привязать к компьютеру?</string>
     <string name="pair_message">«%1$s» по адресу %2$s (порт %3$d).\n\nУбедитесь, что в окне привязки на компьютере показан код %4$s.\n\nПродолжайте, только если вы сами начали привязку на этом компьютере.</string>
     <string name="pair_positive">Привязать</string>

@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="sample_close">Keluar dari demo · Hanya data contoh</string>
     <string name="pair_title">Sandingkan dengan komputer?</string>
     <string name="pair_message">“%1$s” di %2$s (port %3$d).\n\nPastikan layar penyandingan di komputer menampilkan kode %4$s.\n\nLanjutkan hanya jika Anda memulai penyandingan di komputer itu.</string>
     <string name="pair_positive">Sandingkan</string>

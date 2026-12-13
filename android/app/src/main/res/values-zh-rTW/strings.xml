@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="sample_close">退出示範 · 僅含範例資料</string>
     <string name="pair_title">要與電腦配對嗎？</string>
     <string name="pair_message">「%1$s」，位址 %2$s（連接埠 %3$d）。\n\n請確認電腦的配對視窗顯示代碼 %4$s。\n\n只有在您從該電腦發起配對時才繼續。</string>
     <string name="pair_positive">配對</string>

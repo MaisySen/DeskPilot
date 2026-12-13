@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="sample_close">Zakończ demo · Tylko przykładowe dane</string>
     <string name="pair_title">Sparować z komputerem?</string>
     <string name="pair_message">„%1$s” pod adresem %2$s (port %3$d).\n\nSprawdź, czy w oknie parowania na komputerze wyświetla się kod %4$s.\n\nKontynuuj tylko wtedy, gdy parowanie rozpoczęto na tym komputerze.</string>
     <string name="pair_positive">Para</string>

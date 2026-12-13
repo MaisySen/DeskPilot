@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="sample_close">Închide demonstrația · Doar date de exemplu</string>
     <string name="pair_title">Asociezi telefonul cu un computer?</string>
     <string name="pair_message">„%1$s” la %2$s (portul %3$d).\n\nVerifică dacă fereastra de asociere a computerului arată codul %4$s.\n\nContinuă doar dacă ai pornit asocierea pe acel computer.</string>
     <string name="pair_positive">Asociază</string>

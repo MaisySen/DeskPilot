@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="sample_close">Ukončit ukázku · Pouze ukázková data</string>
     <string name="pair_title">Spárovat s počítačem?</string>
     <string name="pair_message">„%1$s“ na adrese %2$s (port %3$d).\n\nOvěřte, že se v párovacím okně na počítači zobrazuje kód %4$s.\n\nPokračujte pouze v případě, že jste párování zahájili na tomto počítači.</string>
     <string name="pair_positive">Spárovat</string>

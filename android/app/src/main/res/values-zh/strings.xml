@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="sample_close">退出演示 · 仅含示例数据</string>
     <string name="pair_title">与电脑配对?</string>
     <string name="pair_message">“%1$s”，地址 %2$s（端口 %3$d）。\n\n请确认电脑的配对窗口显示代码 %4$s。\n\n仅在你从这台电脑发起了配对时继续。</string>
     <string name="pair_positive">对</string>

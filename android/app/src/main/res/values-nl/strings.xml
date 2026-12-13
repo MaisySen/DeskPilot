@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="sample_close">Demo sluiten · Alleen voorbeeldgegevens</string>
     <string name="pair_title">Koppelen met een computer?</string>
     <string name="pair_message">‘%1$s’ op %2$s (poort %3$d).\n\nControleer of het koppelvenster op de computer de code %4$s toont.\n\nGa alleen verder als je het koppelen op die computer hebt gestart.</string>
     <string name="pair_positive">Paar</string>

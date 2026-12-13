@@ -56,12 +56,29 @@ val privacyAssets = tasks.register<Sync>("preparePrivacyAssets") {
     from(rootProject.file("../PRIVACY.md"))
     into(privacyDir)
 }
+val demoDir = layout.buildDirectory.dir("generated/demoAssets")
+val demoAssets = tasks.register<Sync>("prepareDemoAssets") {
+    into(demoDir)
+    into("sample") {
+        from(rootProject.file("../tools/pages/demo.js"))
+        from(rootProject.file("../agent/DeskPilot.Agent")) {
+            include("widgets.json", "templates.json")
+        }
+        from("src/main/assets/www/index.html") {
+            filteringCharset = "UTF-8"
+            filter { line: String ->
+                if (line.contains("src=\"main.js\"")) "<script src=\"/sample/demo.js\" data-panel></script>$line" else line
+            }
+        }
+    }
+}
 tasks.named("preBuild").configure {
-    dependsOn(privacyAssets)
+    dependsOn(privacyAssets, demoAssets)
 }
 
 android {
     sourceSets.getByName("main").assets.srcDir(privacyDir)
+    sourceSets.getByName("main").assets.srcDir(demoDir)
     namespace = "dev.deskpilot.panel"
     compileSdk = 36
     sourceSets.getByName("androidTest").assets.srcDir(tlsTestAssetDir)
@@ -70,7 +87,7 @@ android {
         applicationId = "dev.deskpilot.panel"
         minSdk = 24 // Android 7.0; see CONTRIBUTING.md before changing it
         targetSdk = 36
-        versionCode = 59
+        versionCode = 60
         versionName = "0.9.32"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }

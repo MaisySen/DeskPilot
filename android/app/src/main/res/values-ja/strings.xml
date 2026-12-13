@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="sample_close">デモを終了 · サンプルデータのみ</string>
     <string name="pair_title">パソコンとペアリングしますか？</string>
     <string name="pair_message">「%1$s」\nアドレス: %2$s（ポート %3$d）\n\nパソコンのペアリング画面に表示されるコードが %4$s と一致することを確認してください。\n\nそのパソコンでペアリングを開始した場合のみ続けてください。</string>
     <string name="pair_positive">ペアリング</string>

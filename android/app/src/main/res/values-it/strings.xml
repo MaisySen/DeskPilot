@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="sample_close">Esci dalla demo · Solo dati di esempio</string>
     <string name="pair_title">Associare con un computer?</string>
     <string name="pair_message">«%1$s» all’indirizzo %2$s (porta %3$d).\n\nVerifica che la finestra di abbinamento sul computer mostri il codice %4$s.\n\nContinua solo se hai avviato l’abbinamento su quel computer.</string>
     <string name="pair_positive">Coppia</string>

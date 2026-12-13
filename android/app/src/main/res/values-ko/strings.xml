@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="sample_close">데모 종료 · 샘플 데이터만 표시</string>
     <string name="pair_title">컴퓨터와 페어링할까요?</string>
     <string name="pair_message">‘%1$s’, 주소 %2$s(포트 %3$d).\n\n컴퓨터의 페어링 창에 코드 %4$s가 표시되는지 확인하세요.\n\n해당 컴퓨터에서 페어링을 시작한 경우에만 계속하세요.</string>
     <string name="pair_positive">페어링</string>

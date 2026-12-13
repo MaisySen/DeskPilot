@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="sample_close">Demo beenden · Nur Beispieldaten</string>
     <string name="pair_title">Mit einem Computer koppeln?</string>
     <string name="pair_message">„%1$s“ unter %2$s (Port %3$d).\n\nPrüfen Sie, ob im Kopplungsfenster des Computers der Code %4$s angezeigt wird.\n\nFahren Sie nur fort, wenn Sie die Kopplung auf diesem Computer gestartet haben.</string>
     <string name="pair_positive">Pair</string>

@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="sample_close">Exit demo · Sample data only</string>
     <!-- The few strings the native Android shell shows outside the WebView panel. -->
     <string name="pair_title">Pair with a computer?</string>
     <string name="pair_scan_prompt">Scan the pairing QR code shown in DeskPilot on your computer.</string>

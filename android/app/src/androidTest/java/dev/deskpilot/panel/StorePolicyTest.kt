@@ -15,6 +15,32 @@ import org.junit.runner.RunWith
 
 @RunWith(AndroidJUnit4::class)
 class StorePolicyTest {
+    @Test fun samplePanelWorksWithoutPairingAndHasNoNativeControls() {
+        ActivityScenario.launch(SampleActivity::class.java).use { scenario ->
+            val ready = java.util.concurrent.CountDownLatch(1)
+            val deadline = android.os.SystemClock.elapsedRealtime() + 30000
+            while (android.os.SystemClock.elapsedRealtime() < deadline) {
+                scenario.onActivity { activity ->
+                    val root = activity.findViewById<ViewGroup>(android.R.id.content).getChildAt(0) as ViewGroup
+                    val panel = root.getChildAt(1) as WebView
+                    assertTrue(panel.settings.blockNetworkLoads)
+                    assertFalse(panel.settings.allowFileAccess)
+                    assertFalse(panel.settings.allowContentAccess)
+                    panel.evaluateJavascript("""
+                        location.origin === 'https://demo.deskpilot.invalid' &&
+                        !window.__deskpilotKey && !window.Android?.scanPairing &&
+                        !window.Android?.openBridge && !window.Android?.openSample &&
+                        typeof window.onAndroidKey === 'function' &&
+                        document.body.innerText.includes('DESK-PC') &&
+                        !document.body.classList.contains('offline')
+                    """.trimIndent()) { if (it == "true") ready.countDown() }
+                }
+                if (ready.await(250, java.util.concurrent.TimeUnit.MILLISECONDS)) break
+            }
+            assertTrue("Offline sample did not render", ready.count == 0L)
+        }
+    }
+
     @Test @SdkSuppress(minSdkVersion = 29)
     fun panelRecoversAfterRendererLoss() {
         ActivityScenario.launch(MainActivity::class.java).use { scenario ->

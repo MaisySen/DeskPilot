@@ -21,6 +21,13 @@ Use HTTPS for web widgets. Some optional phone features require specific platfor
 
 ## Review instructions
 
+For Android build 60 and later, start without a connected PC and tap **Try demo**.
+Swipe between pages to see sample readings, media and shortcuts. Tap **Exit demo**
+to return to pairing. The demo runs locally and cannot control a computer. It has
+no access to a user's screen, accounts or pairing keys. Use the following steps
+to review live features separately. Never submit a personal account or a reusable
+viewer code as review credentials.
+
 1. Install the matching agent and panel on clean devices. Start the Windows
    agent, open settings from its tray menu and select Wi-Fi pairing. On the
    phone select Pair over Wi-Fi, allow the camera and scan the code. Reject a
@@ -48,7 +55,7 @@ Use HTTPS for web widgets. Some optional phone features require specific platfor
   in `android`. Check the APK with apksigner. From the repository root run
   `java tools/VerifyBundle.java <bundle.aab> <trusted-signer-sha256>`.
   Verify the delivered APK certificate again on a Play test track.
-- Resolve the lint findings and test Android 16, tablets, the oldest supported
+- Keep both lint reports clean and test Android 16, tablets, the oldest supported
   WebView and a physical phone. Check HTTPS widgets and failed HTTP redirects.
   Review crashes, performance and accessibility in the Play pre-launch report.
 - Publish a current [privacy policy](../PRIVACY.md) on a public, stable page.

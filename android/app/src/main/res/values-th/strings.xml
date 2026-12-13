@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="sample_close">ออกจากการสาธิต · ข้อมูลตัวอย่างเท่านั้น</string>
     <string name="pair_title">จับคู่กับคอมพิวเตอร์หรือไม่</string>
     <string name="pair_message">“%1$s” ที่ %2$s (พอร์ต %3$d)\n\nตรวจสอบว่าหน้าต่างจับคู่บนคอมพิวเตอร์แสดงรหัส %4$s\n\nดำเนินการต่อเฉพาะเมื่อคุณเริ่มการจับคู่จากคอมพิวเตอร์เครื่องนั้น</string>
     <string name="pair_positive">จับคู่</string>

@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="sample_close">Quitter la démo · Données fictives</string>
     <string name="pair_title">Coupler avec un ordinateur ?</string>
     <string name="pair_message">« %1$s » à l’adresse %2$s (port %3$d).\n\nVérifiez que la fenêtre d’association sur l’ordinateur affiche le code %4$s.\n\nNe continuez que si vous avez lancé l’association sur cet ordinateur.</string>
     <string name="pair_positive">Pair</string>

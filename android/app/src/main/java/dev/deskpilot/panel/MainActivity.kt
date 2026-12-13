@@ -485,6 +485,7 @@ class MainActivity : Activity(), SensorEventListener {
             override fun shouldInterceptRequest(view: WebView, request: WebResourceRequest): WebResourceResponse? {
                 val url = request.url
                 // Also cover pre-N devices without network security configuration.
+                if (url.path?.startsWith("/assets/sample/") == true) return FORBIDDEN()
                 if (url.scheme == "http" && url.host != ASSET_HOST) return FORBIDDEN()
                 if (url.host == ASSET_HOST && url.path?.startsWith("/agent/") == true)
                     return if (fromPanel(request)) proxy(request) else FORBIDDEN()
@@ -1060,6 +1061,12 @@ class MainActivity : Activity(), SensorEventListener {
         fun openBridge(key: String) {
             if (!ok(key)) return
             runOnUiThread { startActivity(Intent(this@MainActivity, BridgeActivity::class.java)) }
+        }
+
+        @JavascriptInterface
+        fun openSample(key: String) {
+            if (!ok(key)) return
+            runOnUiThread { startActivity(Intent(this@MainActivity, SampleActivity::class.java)) }
         }
 
         @JavascriptInterface
