@@ -71,8 +71,10 @@ test('a timer in a stack rings when another page is active', async ({ page }) =>
   await page.goto('/panel/');
   await expect(page.locator('#dots i')).toHaveCount(3);
   await page.locator('.w-stack .w-timer').getByRole('button', { name: '1m' }).click();
-  await page.keyboard.press('ArrowRight');
-  await page.keyboard.press('ArrowRight');
+  await expect(page.locator('.w-stack .w-timer.run')).toBeVisible();
+  // Jump directly beyond the timer's neighbouring page. Two rapid key
+  // presses can race with the pager's scroll and focus updates in Chromium.
+  await page.getByRole('button', { name: '3 · Away', exact: true }).click();
   await expect(page.locator('#dots i').nth(2)).toHaveClass('on');
   const later = await page.evaluate(() => Date.now() + 62_000);
   await page.clock.setSystemTime(later);
